@@ -479,10 +479,17 @@
     if (!ranked.length) return '조건에 맞는 시설이 없습니다. 허용 이동 시간을 늘려 보세요.';
     var top = ranked.slice(0, 5);
     var scores = top.map(function (r) { return round(r.total); });
-    return labels.region + ' 출발 · ' + labels.purpose + ' · ' + labels.walk + ' · ' +
+    var cond = labels.region + ' 출발 · ' + labels.purpose + ' · ' + labels.walk + ' · ' +
       state.env.temp + '℃/' + state.env.humidity + '%/PM2.5 ' + (labels.pm || '') +
-      (state.env.rain ? '·강수' : '') + ' 조건에서 ' + ranked.length + '곳을 평가했습니다. ' +
-      '상위 ' + top.length + '곳은 ' + Math.min.apply(null, scores) + '~' + Math.max.apply(null, scores) + '점이고, 첫 시설과 ' + GRADE_GAP +
+      (state.env.rain ? '·강수' : '') + ' 조건에서 ' + ranked.length + '곳을 평가했습니다.';
+    if (top.length === 1) {
+      return cond + ' 그중 <b>1곳</b>만 허용 이동 시간 안에 들어 ' + scores[0] + '점으로 추천합니다.' +
+        (state.maxHours ? ' 허용 이동 시간을 늘리면 후보가 늘어납니다.' : '');
+    }
+    if (scores[0] === scores[scores.length - 1]) {
+      return cond + ' 상위 ' + top.length + '곳이 모두 ' + scores[0] + '점이고, 첫 시설과 ' + GRADE_GAP + '점 이내는 ◎로 묶었습니다.';
+    }
+    return cond + ' 상위 ' + top.length + '곳은 ' + Math.min.apply(null, scores) + '~' + Math.max.apply(null, scores) + '점이고, 첫 시설과 ' + GRADE_GAP +
       '점 이내는 ◎로 묶었습니다.';
   }
 

@@ -309,7 +309,7 @@
 
   function renderResults() {
     var top = state.rank.top;
-    el('#result-count').textContent = 'TOP ' + top.length;
+    el('#result-count').textContent = top.length > 1 ? 'TOP ' + top.length : (top.length === 1 ? '1곳' : '0곳');
 
     el('#summary').innerHTML = D.summaryLine(state.rank.ranked, state, {
       region: state.region,
@@ -321,7 +321,9 @@
     el('#purpose-evidence').innerHTML =
       purposeEvidenceBadge(state.purpose) + ' ' + esc(PURPOSE_EVIDENCE[state.purpose].desc) + '. 현재 점수는 모두 ' + DEMO + '입니다.';
 
-    el('#results').innerHTML = top.map(cardHTML).join('');
+    el('#results').innerHTML = top.length
+      ? top.map(cardHTML).join('')
+      : '<p class="empty-state">이 조건에 맞는 시설이 없습니다. 허용 이동 시간을 늘리거나 보행 조건을 바꿔 보세요.</p>';
 
     var foot = [];
     if (state.rank.excluded.length) {
