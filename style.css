@@ -1279,3 +1279,8 @@ a.mini-btn { text-decoration: none; display: inline-flex; align-items: center; }
 @media (max-width: 900px) { #main { padding-bottom: 40px; } }
 /* [hidden] 요소가 display 규칙에 덮이지 않게 (연구자 모드 본문·서랍) */
 .research-body[hidden], .weather-drawer[hidden], .switch-banner[hidden] { display: none; }
+
+/* v2 다듬기: 조건 칩 활성색 통일(주색) · 칸 폭 조정 */
+.chips .chip[aria-checked="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.cond-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .92fr) minmax(0, 1.15fr); }
+@media (max-width: 640px) { .cond-grid { grid-template-columns: 1fr; } }
