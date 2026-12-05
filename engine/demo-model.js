@@ -434,19 +434,19 @@
       var ctxText;
       if (env.temp >= 27) ctxText = '고온 시나리오에서도 열쾌적성이 <b>' + round(result.weather.comfort) + '점</b>으로 유지됩니다.';
       else if (eff <= 10) ctxText = '한기가 느껴질 수 있어 방한 준비가 필요합니다.';
-      else if (eff < 18) ctxText = '표고 덕에 도심보다 서늘하지만 걷기에 무리가 가지는 않는 기온입니다.';
+      else if (eff < 18) ctxText = '표고 덕에 도심보다 서늘하지만 걷기에 무리가 가지 않는 기온입니다.';
       else if (eff <= 23) ctxText = '표고 덕에 걸을 때 땀이 덜 나는 온도이며, 수관울폐도 <b>' + f.canopy + '</b>가 한낮 햇볕을 가려 줍니다.';
       else ctxText = '표고 덕에 한낮 더위가 덜하며, 수관울폐도 <b>' + f.canopy + '</b>가 그늘을 만들어 줍니다.';
       out.push('<b>' + f.elevation.range + '</b>의 ' + f.short + ' 자락이라 숲 체감기온이 <b>' + eff.toFixed(1) + '℃</b>로, 입력한 ' + env.temp + '℃보다 <b>' + dTemp.toFixed(1) + '℃</b> 낮습니다. ' + ctxText);
     } else if (env.temp >= 27) {
       out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '% 조건에서 표고 보정 체감기온 <b>' + eff.toFixed(1) + '℃</b>, 수관울폐도 <b>' + f.canopy + '</b>로 한낮 직사광선을 가려 열쾌적성 <b>' + round(result.weather.comfort) + '점</b>입니다.');
-    } else if (eff >= 18 && eff <= 23) {
-      out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '%가 시연용 열쾌적 구간(18~23℃)에 가까워 기상적합도 <b>' + round(result.weather.score) + '점</b>입니다(구간·감점 계수는 ' + DEMO + ').');
     } else {
-      var bandNote = eff > 23
-        ? '구간보다 <b>' + (eff - 23).toFixed(1) + '℃</b> 높아'
-        : '구간보다 <b>' + (18 - eff).toFixed(1) + '℃</b> 낮아';
-      out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '%에서 표고 보정 체감기온 <b>' + eff.toFixed(1) + '℃</b>로 시연용 열쾌적 구간(18~23℃) ' + bandNote + ' 기상적합도 <b>' + round(result.weather.score) + '점</b>입니다(구간·감점 계수는 ' + DEMO + ').');
+      var dev = eff > 23 ? (eff - 23) : (18 - eff);
+      var bandText;
+      if (dev < 0.05) bandText = '시연용 열쾌적 구간(18~23℃) 안에 들어';
+      else if (eff > 23) bandText = '시연용 열쾌적 구간(18~23℃)보다 <b>' + dev.toFixed(1) + '℃</b> 높아';
+      else bandText = '시연용 열쾌적 구간(18~23℃)보다 <b>' + dev.toFixed(1) + '℃</b> 낮아';
+      out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '%에서 표고 보정 체감기온 <b>' + eff.toFixed(1) + '℃</b>로 ' + bandText + ' 기상적합도 <b>' + round(result.weather.score) + '점</b>입니다(구간·감점 계수는 ' + DEMO + ').');
     }
 
     if (env.pm === 'bad') {
