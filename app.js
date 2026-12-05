@@ -386,7 +386,7 @@
     var box = el('#wt-sensitivity');
     if (s.same) {
       box.className = 'wt-sens same';
-      box.innerHTML = '<b>기본 가중치와 TOP ' + TOP_N + '이 같습니다.</b> 이 조건에서는 가중치를 조금 바꿔도 추천이 흔들리지 않습니다.';
+      box.innerHTML = '<b>기본 가중치와 TOP ' + TOP_N + '가 같습니다.</b> 이 조건에서는 가중치를 조금 바꿔도 추천이 흔들리지 않습니다.';
     } else {
       var entered = s.entered.map(function (id) {
         var f = FORESTS.filter(function (x) { return x.id === id; })[0];

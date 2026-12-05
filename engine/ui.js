@@ -66,7 +66,7 @@
       '<small id="eg-geo-note">' + (remote() ? '위치는 추천 계산을 위해 서버로 보냅니다(저장 안 함).' : '위치는 이 기기 안에서만 거리 계산에 씁니다.') + '</small></div>' +
       tasteHTML() +
       '<label class="eg-inline"><input type="checkbox" id="eg-cannot" /> 지금은 숲에 가기 어렵다(가까운 대안 보기)</label>' +
-      '<label class="eg-inline"><input type="checkbox" id="eg-usescn" /> 왼쪽 패널의 기상 시나리오로 시험해 보기</label>' +
+      '<label class="eg-inline"><input type="checkbox" id="eg-usescn" /> 조건 바의 기상 시나리오(미세먼지·폭염 등)로 시험해 보기</label>' +
       '<button type="button" class="primary-btn" id="eg-run">맞춤 추천 받기</button>' +
       '</fieldset></div>' +
       '<div id="eg-out" aria-live="polite"></div>';
