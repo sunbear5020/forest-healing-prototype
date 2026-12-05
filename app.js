@@ -704,10 +704,12 @@
     var notes = [];
     if (env.temp >= 26) {
       notes.push('<div class="wnote hot"><b>고온 시</b>체감 ' + eff.toFixed(1) + '℃ · 수관울폐도 ' + f.canopy + '의 차광과 계곡·실내 휴식 동선을 활용하세요. 한낮(12~15시) 장거리 코스는 피하는 것이 좋습니다.</div>');
-    } else if (eff <= 8) {
-      notes.push('<div class="wnote"><b>저온 시</b>숲 체감 ' + eff.toFixed(1) + '℃로 도심보다 낮습니다. 방한복과 장갑을 준비하고, 데크로드 결빙 구간을 확인하세요.</div>');
-    } else {
+    } else if (eff <= 12) {
+      notes.push('<div class="wnote"><b>서늘한 시기</b>숲 체감 ' + eff.toFixed(1) + '℃로 도심보다 낮습니다. 겹겹이 입고 장갑을 준비하며, 긴 코스보다 1시간 안팎의 짧은 숲길을 권합니다.</div>');
+    } else if (eff <= 26) {
       notes.push('<div class="wnote"><b>활동 적정</b>숲 체감 ' + eff.toFixed(1) + '℃로 걷기·명상에 적정한 기온입니다. 1~2시간 숲길 활동에 적합합니다.</div>');
+    } else {
+      notes.push('<div class="wnote hot"><b>더운 시기</b>숲 체감 ' + eff.toFixed(1) + '℃로 높습니다. 이른 아침·저녁 위주로 짧게 걷고 물을 자주 마시세요.</div>');
     }
     if (env.pm === 'bad') {
       notes.push('<div class="wnote dust"><b>미세먼지 나쁨</b>' + f.indoorFacilities + ' 중심으로 실내 프로그램을 선택하고, 실외 활동은 1시간 이내로 줄이세요. 마스크(KF80 이상)를 준비하세요.</div>');

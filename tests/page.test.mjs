@@ -69,7 +69,7 @@ t('데이터 출처와 기준 시각 표기 자리가 헤더에 있다', () => {
 
 t('스크립트 순서: 시연 모델(demo-model.js)이 app.js보다 먼저', () => {
   const a = html.indexOf('engine/demo-model.js');
-  const b = html.indexOf('src="app.js"');
+  const b = html.search(/src="app\.js/);
   assert.ok(a > 0 && b > a, 'demo-model.js가 app.js보다 먼저 로드되어야 한다');
 });
 
