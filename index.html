@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>숲결 (Soopgyeol) — 산림치유 맞춤 추천 | 경상국립대 인간환경연구실</title>
-<meta name="description" content="숲결(Soopgyeol) — 기상환경·지역환경·임상도·치유목적으로 산림치유 시설과 프로그램을 추천하는 대국민 서비스 프로토타입(2027 연구계획 반영판, 점수는 시연값)" />
+<meta name="description" content="숲결(Soopgyeol) — 기상환경·지역환경·임상도·치유목적으로 치유의 숲 12곳과 프로그램을 추천하는 대국민 서비스 프로토타입. 기상·대기 시나리오와 연구자 모드(가중치 민감도)를 바로 체험할 수 있습니다." />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#1D4F6B" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -40,20 +40,32 @@
       <button class="ghost-btn" id="btn-about">서비스 소개</button>
     </nav>
   </div>
+  <div class="wrap srcbar">
+    <span class="srcbar-cap">연계 데이터</span>
+    <ul class="srcbar-list">
+      <li>산림청 <b>숲나들e</b></li>
+      <li>산림청 <b>임상도 1:5,000</b></li>
+      <li>기상청 <b>단기예보</b></li>
+      <li>에어코리아 <b>PM2.5</b></li>
+    </ul>
+    <span class="ref-badge" id="ref-badge" title="지금 화면의 기상·대기 값이 어디서 왔는지">
+      <i class="ref-dot" aria-hidden="true"></i><span id="ref-badge-text">기준 확인 중…</span>
+    </span>
+  </div>
 </header>
 
-<section class="hero" id="top">
+<section class="hero hero-compact" id="top">
   <div class="wrap">
-    <p class="eyebrow">경상국립대학교 산림환경자원학과 · 인간환경연구실(HEL&amp;FEI) 프로토타입</p>
+    <p class="eyebrow">경상국립대학교 산림환경자원학과 · 인간환경연구실(FEI · HEL) 프로토타입</p>
     <h1>오늘의 숲을,<br /><span>당신의 몸과 마음에 맞게.</span></h1>
     <p class="lede">
-      기상환경 · 지역환경 · 임상도 · 치유목적 네 개의 축으로 산림치유 시설을 평가해
+      기상·대기 · 지역환경 · 임상도 · 치유목적 네 축으로 치유의 숲 12곳을 평가해
       지금 조건에 맞는 숲과 <strong>산림치유 프로그램</strong>을 제안합니다.
       서비스 1차 범위는 <strong>효과측정 자료가 있는 16개 기관</strong>이며, 이 화면의 점수는 연구 결과가 나오기 전의 <strong>시연값</strong>입니다.
     </p>
     <ul class="hero-meta">
       <li><b>16</b><span>1차 범위 기관</span></li>
-      <li><b>12</b><span>시연 점수 시설</span></li>
+      <li><b>12</b><span>평가 시설</span></li>
       <li><b>37</b><span>등록 프로그램</span></li>
       <li><b>0</b><span>수집하는 개인정보</span></li>
     </ul>
@@ -61,123 +73,202 @@
   <div class="hero-ridge" aria-hidden="true"></div>
 </section>
 
-<main class="wrap layout">
-  <!-- ───────────────── 입력 패널 ───────────────── -->
-  <aside class="panel" id="panel" aria-label="추천 조건 입력">
-    <div class="panel-head">
-      <h2>추천 조건</h2>
-      <button class="text-btn" id="btn-reset">초기화</button>
+<main class="wrap" id="main">
+
+  <!-- ───────────────── 조건 · 시나리오 바 ───────────────── -->
+  <section class="cond-card" aria-labelledby="cond-title">
+    <div class="cond-head">
+      <h2 id="cond-title">추천 조건</h2>
+      <div class="cond-head-actions">
+        <span class="cond-hint" id="cond-hint"></span>
+        <button class="text-btn" id="btn-cond-reset">조건 초기화</button>
+      </div>
     </div>
 
-    <section class="panel-block">
-      <div class="block-title"><span class="step">1</span> 출발 지역 <em>거리·이동 편의성</em></div>
-      <div class="segmented" id="region-group" role="radiogroup" aria-label="출발 지역"></div>
-    </section>
-
-    <section class="panel-block">
-      <div class="block-title"><span class="step">2</span> 치유 목적 <em>근거 유형 표시</em></div>
-      <div class="option-list" id="purpose-group" role="radiogroup" aria-label="치유 목적"></div>
-    </section>
-
-    <section class="panel-block">
-      <div class="block-title"><span class="step">3</span> 보행·체력 선호</div>
-      <div class="chip-group" id="walk-group" role="radiogroup" aria-label="보행 선호"></div>
-    </section>
-
-    <section class="panel-block weather-block">
-      <div class="block-title"><span class="step">4</span> 기상·대기환경 시뮬레이터 <em>최종 서비스는 평년값·예보로 자동 입력</em></div>
-      <div class="preset-grid" id="preset-group"></div>
-
-      <div class="slider-row">
-        <label for="temp">기온 <output id="temp-out">19℃</output></label>
-        <input type="range" id="temp" min="0" max="35" step="1" value="19" />
-        <div class="scale"><span>0℃</span><span>35℃</span></div>
+    <div class="cond-grid">
+      <div class="cond-field">
+        <span class="cond-label">출발 권역 <em>거리·이동 편의</em></span>
+        <div class="segmented" id="region-group" role="radiogroup" aria-label="출발 지역"></div>
       </div>
-
-      <div class="slider-row">
-        <label for="humidity">습도 <output id="humidity-out">50%</output></label>
-        <input type="range" id="humidity" min="20" max="95" step="1" value="50" />
-        <div class="scale"><span>20%</span><span>95%</span></div>
+      <div class="cond-field">
+        <span class="cond-label">치유 목적 <em>근거 유형 표시</em></span>
+        <div class="chips" id="purpose-group" role="radiogroup" aria-label="치유 목적"></div>
       </div>
-
-      <div class="field-row">
-        <span class="field-label">초미세먼지 PM2.5</span>
-        <div class="segmented small" id="pm-group" role="radiogroup" aria-label="초미세먼지"></div>
+      <div class="cond-field">
+        <span class="cond-label">보행·체력</span>
+        <div class="chips" id="walk-group" role="radiogroup" aria-label="보행 선호"></div>
       </div>
-
-      <div class="field-row inline">
-        <label class="switch">
-          <input type="checkbox" id="rain" />
-          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          <span class="switch-label">강수(비·눈)</span>
-        </label>
-        <label class="switch">
-          <input type="checkbox" id="wind-on" />
-          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          <span class="switch-label">강풍</span>
-        </label>
+      <div class="cond-field">
+        <span class="cond-label">허용 이동 시간 <em>편도</em></span>
+        <div class="chips" id="hours-group" role="radiogroup" aria-label="허용 이동 시간"></div>
       </div>
+    </div>
 
+    <div class="scenario-strip">
+      <span class="strip-label">기상·대기 시나리오</span>
+      <div class="preset-row" id="preset-group"></div>
+      <div class="strip-tail">
+        <div class="pm-mini" id="pm-mini" title="초미세먼지 등급을 직접 바꿉니다"></div>
+        <button class="disclose" id="btn-weather-toggle" aria-expanded="false" aria-controls="weather-drawer">
+          직접 조정 <span class="caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="weather-drawer" id="weather-drawer" hidden>
+      <div class="wd-grid">
+        <div class="slider-row">
+          <label for="temp">기온 <output id="temp-out">19℃</output></label>
+          <input type="range" id="temp" min="0" max="35" step="1" value="19" />
+          <div class="scale"><span>0℃</span><span>35℃</span></div>
+        </div>
+        <div class="slider-row">
+          <label for="humidity">습도 <output id="humidity-out">50%</output></label>
+          <input type="range" id="humidity" min="20" max="95" step="1" value="50" />
+          <div class="scale"><span>20%</span><span>95%</span></div>
+        </div>
+        <div class="field-row">
+          <span class="field-label">초미세먼지 PM2.5</span>
+          <div class="segmented small" id="pm-group" role="radiogroup" aria-label="초미세먼지"></div>
+        </div>
+        <div class="field-row inline">
+          <label class="switch">
+            <input type="checkbox" id="rain" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">강수(비·눈)</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="wind-on" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">강풍</span>
+          </label>
+        </div>
+      </div>
       <div class="env-readout" id="env-readout"></div>
-    </section>
+    </div>
 
-  </aside>
-
-  <!-- ───────────────── 결과 영역 ───────────────── -->
-  <section class="main-col" aria-label="추천 결과">
-    <section class="card engine-card" id="engine-card" aria-label="내 상태 맞춤 추천"></section>
-    <div class="card map-card">
-      <div class="map-head">
-        <div>
-          <h2>전국 치유의 숲 지도</h2>
-          <p id="map-caption">조건에 맞는 5곳을 등급 마커(◎ 비슷하게 잘 맞음, ○ 조건에 맞음)로 표시합니다. 마커를 누르면 해당 카드로 이동합니다.</p>
+    <!-- ───────── 연구자 모드 ───────── -->
+    <section class="research" id="research" aria-labelledby="research-title">
+      <button class="research-head" id="btn-research" aria-expanded="false" aria-controls="research-body">
+        <span class="rh-left">
+          <span class="rh-icon" aria-hidden="true">⚖️</span>
+          <span class="rh-text">
+            <b id="research-title">연구자 모드</b>
+            <small>가중치 민감도 테스트</small>
+          </span>
+        </span>
+        <span class="rh-formula" id="rh-formula">S = 0.32·W + 0.18·R + 0.22·S<sub>stand</sub> + 0.28·P</span>
+        <span class="rh-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="research-body" id="research-body" hidden>
+        <div class="wt-list">
+          <div class="wt-row">
+            <label for="rw-weather"><span class="wt-key w">W</span> 기상적합도</label>
+            <input type="range" id="rw-weather" min="0" max="60" step="1" value="32" />
+            <output id="rw-weather-out">32%</output>
+          </div>
+          <div class="wt-row">
+            <label for="rw-region"><span class="wt-key r">R</span> 지역환경</label>
+            <input type="range" id="rw-region" min="0" max="60" step="1" value="18" />
+            <output id="rw-region-out">18%</output>
+          </div>
+          <div class="wt-row">
+            <label for="rw-stand"><span class="wt-key s">S</span> 임상도 매칭</label>
+            <input type="range" id="rw-stand" min="0" max="60" step="1" value="22" />
+            <output id="rw-stand-out">22%</output>
+          </div>
+          <div class="wt-row">
+            <label for="rw-purpose"><span class="wt-key p">P</span> 목적 적합도</label>
+            <input type="range" id="rw-purpose" min="0" max="60" step="1" value="28" />
+            <output id="rw-purpose-out">28%</output>
+          </div>
         </div>
-        <div class="map-legend">
-          <span><i class="dot top"></i>조건에 맞는 5곳</span>
-          <span><i class="dot rest"></i>그 외</span>
-          <span><i class="dot pending"></i>프로필 구축 전</span>
+        <div class="wt-side">
+          <div class="wt-presets" id="wt-presets">
+            <button class="chip" data-weights="32,18,22,28">기본형</button>
+            <button class="chip" data-weights="55,10,10,25">기상민감형</button>
+            <button class="chip" data-weights="20,10,10,60">목적중심형</button>
+            <button class="chip" data-weights="25,25,25,25">균등형</button>
+            <button class="chip ghost" id="btn-wt-reset">기본값으로</button>
+          </div>
+          <p class="wt-note">막대 값은 <b>정규화 비율</b>(합계 100%)로 표시합니다. 실제 가중치는 합으로 나눈 비율이라, 한 축을 올리면 다른 축 비중이 함께 줄어듭니다. 모든 계수는 <span class="demo-tag">시연값</span>입니다.</p>
+          <div class="wt-sens" id="wt-sensitivity" aria-live="polite"></div>
         </div>
       </div>
-      <div class="map-layout">
+    </section>
+  </section>
+
+  <!-- ───────────────── 전환 배너 ───────────────── -->
+  <div class="switch-banner" id="switch-banner" hidden>
+    <span class="sb-ico" aria-hidden="true">🏠</span>
+    <div class="sb-body">
+      <b id="sb-title">실내 프로그램으로 전환했습니다</b>
+      <p id="sb-text"></p>
+    </div>
+    <span class="sb-tags" id="sb-tags"></span>
+  </div>
+
+  <!-- ───────────────── 작업대: 좌 TOP5 · 우 지도 ───────────────── -->
+  <div class="workbench" id="workbench" data-view="list">
+    <section class="col-rec" aria-label="추천 순위">
+      <div class="rec-head">
+        <div>
+          <h2>추천 치유의 숲 <span class="count-pill" id="result-count">TOP 5</span></h2>
+          <p class="summary" id="summary"></p>
+        </div>
+        <div class="view-toggle" role="group" aria-label="보기 방식">
+          <button class="vt-btn is-on" data-view="list" aria-pressed="true">목록</button>
+          <button class="vt-btn" data-view="map" aria-pressed="false">지도</button>
+        </div>
+      </div>
+      <p class="purpose-evidence" id="purpose-evidence"></p>
+      <div id="results" class="top-list"></div>
+      <p class="list-foot" id="list-foot"></p>
+    </section>
+
+    <aside class="col-map" aria-label="위치 지도">
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <h2>전국 치유의 숲 지도</h2>
+            <p id="map-caption">추천 1~5위를 번호 마커로, 나머지 시설은 작은 점으로 표시합니다. 카드에 마우스를 올리면 해당 마커가 켜지고, 마커를 누르면 카드로 이동합니다.</p>
+          </div>
+          <div class="map-legend">
+            <span><i class="dot top"></i>추천 1~5위</span>
+            <span><i class="dot rest"></i>그 외</span>
+            <span><i class="dot pending"></i>프로필 구축 전</span>
+          </div>
+        </div>
         <div id="map" role="img" aria-label="추천 치유의 숲 위치 지도"></div>
-        <aside class="map-rail">
+        <div class="map-rail">
           <p class="rail-cap">현재 조건</p>
           <p class="rail-cond" id="rail-cond"></p>
-          <p class="rail-cap">조건에 맞는 5곳 바로가기</p>
           <ol class="rail-list" id="rail-list"></ol>
-        </aside>
+        </div>
+        <p class="map-foot">
+          예약·운영 정보는 <a href="https://www.sooperang.go.kr/main.do" target="_blank" rel="noopener">숲나들e</a>에서 시설명으로 확인하세요.
+          연락처·주소는 각 카드의 상세 보기에 있습니다.
+        </p>
       </div>
-    </div>
+    </aside>
+  </div>
 
-    <div class="results-head">
-      <div>
-        <h2>추천 치유의 숲 <span id="result-count" class="count-pill">조건에 맞는 5곳</span></h2>
-        <p id="summary" class="summary"></p>
-        <p id="purpose-evidence" class="summary purpose-evidence"></p>
-      </div>
-    </div>
+  <p class="disclaimer">
+    본 화면은 연구실 시연용 프로토타입입니다. 점수·가중치·감점 계수는 문헌과 모형 근거가 마련되기 전의 <b>시연값</b>이며,
+    2027 연구에서 예측모형과 반응곡선 결과로 교체합니다. 실제 기관의 예약·운영 정보는 방문 전 각 시설에 확인해야 합니다.
+    입력한 조건은 이 브라우저 안에서만 계산에 쓰이고, 저장하거나 외부로 보내지 않습니다.
+  </p>
 
-    <p class="demo-tip">
-      <strong>시연 팁</strong> 시나리오 프리셋을 바꾸면 카드의 등급(◎ 비슷하게 잘 맞음 / ○ 조건에 맞음)과 목록이 바뀝니다. 목록 순서는 우열 순위가 아닙니다.
-      같은 숲이라도 기상 조건에 따라 프로그램이 실내형으로 자동 전환됩니다.
+  <!-- ───────────────── 맞춤 추천 엔진(자가점검 기반) ───────────────── -->
+  <section class="card engine-card" id="engine-card" aria-label="내 상태 맞춤 추천"></section>
+
+  <section class="card pending-card" aria-labelledby="pending-title">
+    <h2 id="pending-title">1차 범위 중 프로필 구축 전 시설</h2>
+    <p class="summary">
+      서비스 1차 범위는 2026 효과측정 자료의 운영기관 16개입니다. 아래 시설은 이름·주소·좌표(공공데이터포털 진흥원 소속기관정보)만 넣었고,
+      임상·지형·프로그램 정보를 정리하기 전이라 점수를 계산하지 않습니다. 16개 기관 명단은 2026 통합데이터와 대조해 확정합니다.
     </p>
-
-    <div id="results" class="results"></div>
-
-    <section class="card pending-card" aria-labelledby="pending-title">
-      <h2 id="pending-title">1차 범위 중 프로필 구축 전 시설</h2>
-      <p class="summary">
-        서비스 1차 범위는 2026 효과측정 자료의 운영기관 16개입니다. 아래 시설은 이름·주소·좌표(공공데이터포털 진흥원 소속기관정보)만 넣었고,
-        임상·지형·프로그램 정보를 정리하기 전이라 점수를 계산하지 않습니다. 16개 기관 명단은 2026 통합데이터와 대조해 확정합니다.
-      </p>
-      <ul class="pending-list" id="pending-list"></ul>
-    </section>
-
-    <p class="disclaimer">
-      본 화면은 연구실 시연용 프로토타입입니다. 점수·가중치·감점 계수는 문헌과 모형 근거가 마련되기 전의 <b>시연값</b>이며,
-      2027 연구에서 예측모형과 반응곡선 결과로 교체합니다. 실제 기관의 예약·운영 정보는 방문 전 각 시설에 확인해야 합니다.
-      입력한 조건은 이 브라우저 안에서만 계산에 쓰이고, 저장하거나 외부로 보내지 않습니다.
-    </p>
+    <ul class="pending-list" id="pending-list"></ul>
   </section>
 </main>
 
@@ -225,47 +316,18 @@
 <div class="modal" id="modal-algo" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="algo-title">
-    <button class="modal-close" data-close aria-label="닫기">✕</button>
+    <button class="modal-close" data-close aria-hidden="true">✕</button>
     <header class="modal-head">
       <p class="eyebrow">Algorithm &amp; Data</p>
       <h2 id="algo-title">기상환경 × 지역환경 × 임상도 × 치유목적</h2>
-      <p>네 축의 가중합으로 종합 적합도를 계산하고, 상위 숲에 프로그램을 매칭합니다. 가중치 조절 막대는 <b>기관 시연용</b>이며, 모든 계수는 <span class="demo-tag">시연값</span>입니다.</p>
+      <p>네 축의 가중합으로 종합 적합도를 계산하고, 상위 숲에 프로그램을 매칭합니다. 가중치는 조건 바의 <b>연구자 모드</b>에서 바로 바꿔 민감도를 시험할 수 있으며, 모든 계수는 <span class="demo-tag">시연값</span>입니다.</p>
     </header>
 
     <div class="algo-body">
       <div class="formula-card">
         <span class="formula-label">종합 적합도 <span class="demo-tag">시연값</span></span>
         <p class="formula">S = <b id="w-w">0.32</b>·W + <b id="w-r">0.18</b>·R + <b id="w-s">0.22</b>·S<sub>stand</sub> + <b id="w-p">0.28</b>·P</p>
-        <p class="formula-note">W 기상적합도 · R 지역환경 · S<sub>stand</sub> 임상도 매칭 · P 목적 적합도 (각 0~100점)</p>
-      </div>
-
-      <div class="weight-grid">
-        <div class="weight-row">
-          <label for="wt-weather">기상적합도 <em>W</em></label>
-          <input type="range" id="wt-weather" min="0" max="100" step="1" value="32" />
-          <output id="wt-weather-out">32%</output>
-        </div>
-        <div class="weight-row">
-          <label for="wt-region">지역환경 <em>R</em></label>
-          <input type="range" id="wt-region" min="0" max="100" step="1" value="18" />
-          <output id="wt-region-out">18%</output>
-        </div>
-        <div class="weight-row">
-          <label for="wt-stand">임상도 매칭 <em>S</em></label>
-          <input type="range" id="wt-stand" min="0" max="100" step="1" value="22" />
-          <output id="wt-stand-out">22%</output>
-        </div>
-        <div class="weight-row">
-          <label for="wt-purpose">목적 적합도 <em>P</em></label>
-          <input type="range" id="wt-purpose" min="0" max="100" step="1" value="28" />
-          <output id="wt-purpose-out">28%</output>
-        </div>
-      </div>
-      <div class="weight-presets">
-        <button data-weights="32,18,22,28" class="chip">기본형</button>
-        <button data-weights="45,15,15,25" class="chip">기상민감형</button>
-        <button data-weights="20,20,20,40" class="chip">목적중심형</button>
-        <button data-weights="25,25,25,25" class="chip">균등형</button>
+        <p class="formula-note">W 기상적합도 · R 지역환경 · S<sub>stand</sub> 임상도 매칭 · P 목적 적합도 (각 0~100점) · 표시 값은 정규화된 현재 가중치</p>
       </div>
 
       <div class="axis-grid">
@@ -334,15 +396,15 @@
           <div class="flow-col">
             <span class="flow-cap">가중합 · 매칭</span>
             <div class="flow-item accent">4축 가중합 → <b>종합 적합도</b></div>
-            <div class="flow-item">조건에 맞는 5곳 선정</div>
+            <div class="flow-item">상위 5곳 선정(이동시간 필터)</div>
             <div class="flow-item">프로그램 자동 선택<br /><small>(기상 악화 시 실내 대체)</small></div>
             <div class="flow-item">추천 근거 문장 생성</div>
           </div>
           <div class="flow-arrow" aria-hidden="true">→</div>
           <div class="flow-col">
             <span class="flow-cap">출력</span>
-            <div class="flow-item">등급 카드 · 점수 바</div>
-            <div class="flow-item">지도 마커</div>
+            <div class="flow-item">TOP 5 카드 · 누적 막대</div>
+            <div class="flow-item">번호 지도 마커</div>
             <div class="flow-item">상세 임상도 리포트</div>
             <div class="flow-item">기관 시연용 근거</div>
           </div>
@@ -366,15 +428,15 @@
             <thead><tr><th>#</th><th>항목</th><th>이 판에서 한 것</th><th>남은 일</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>치유 목적 5종</td><td>스트레스는 '효과측정 자료 기반', 나머지 4종은 '문헌 근거 기반'으로 표시</td><td>수면·호흡기·활력 척도 유무 확인, 문헌 근거표(D12) 연결</td></tr>
-              <tr><td>2</td><td>규칙 가중합</td><td>점수를 '예측 효과 층'과 '접근·편의 층'으로 나눠 표시, 가중치 막대는 시연용으로 유지</td><td>효과 층을 모형 예측값으로 대체</td></tr>
+              <tr><td>2</td><td>규칙 가중합</td><td>축별 기여도를 누적 막대로 분해 표시, 연구자 모드에서 가중치 민감도 시험</td><td>효과 층을 모형 예측값으로 대체</td></tr>
               <tr><td>3</td><td>열쾌적·습도·PM2.5 계수</td><td>화면 전체에 '시연값' 표시, 기온감률을 0.65℃/100m로 통일</td><td>반응곡선(D9) 추정 후 교체</td></tr>
               <tr><td>4</td><td>시설 범위</td><td>1차 범위 16개 기관 표시, 근거 수준(측정기관 후보·유사 시설 추정·프로필 구축 전) 부여, 진흥원 시설 6곳 추가</td><td>16개 기관 명단 대조, 미확인 3곳 확정, 6곳 시설 프로필 구축</td></tr>
               <tr><td>5</td><td>프로그램 속성(D1)</td><td>난이도·실내외·목적 태그·악천후 대체를 상세 화면에 모두 표시</td><td>2026 자료 47개 프로그램과 대응표 작성</td></tr>
-              <tr><td>6</td><td>권역 이동시간</td><td>변경 없음(권역 대표값 유지)</td><td>공개 자료로 권역×시설 이동시간표 산출</td></tr>
+              <tr><td>6</td><td>권역 이동시간</td><td>허용 이동 시간(편도) 필터 추가, 이동시간 초과 시설은 사유와 함께 제외 표시</td><td>공개 자료로 권역×시설 이동시간표 산출</td></tr>
               <tr><td>7</td><td>무장애·지형·접근·실내 시설(D5)</td><td>상세 화면에 무장애 여부와 근거 수준을 추가</td><td>기관 공개자료 조사, 경사 기반 지형 구분</td></tr>
               <tr><td>8</td><td>피톤치드·음이온</td><td>시설별 공개 측정자료 유무와 근거 수준 문구 표시</td><td>진흥원 게시 자료 수집·정리</td></tr>
-              <tr><td>9</td><td>지도</td><td>프로필 구축 전 시설도 회색 표시</td><td>시설 환경지표 공간자료(D5) 연결</td></tr>
-              <tr><td>10</td><td>기상 시뮬레이터</td><td>유지, '최종 서비스는 평년값·예보 자동 입력' 안내</td><td>추천 API의 환경 조건 입력과 연결</td></tr>
+              <tr><td>9</td><td>지도</td><td>추천 1~5위 번호 마커, 카드-마커 연동, 프로필 구축 전 시설 회색 표시</td><td>시설 환경지표 공간자료(D5) 연결</td></tr>
+              <tr><td>10</td><td>기상 시뮬레이터</td><td>오늘 기준(쾌적·실시간)·미세먼지 나쁨·폭염·우천 프리셋과 직접 조정, 헤더에 기준 시각 표기</td><td>추천 API의 환경 조건 입력과 연결</td></tr>
               <tr><td>11</td><td>근거 문장·유의사항</td><td>시연값을 쓰는 문장에 표시</td><td>문장 생성 규칙 명세화, 발주기관 검토</td></tr>
               <tr><td>12</td><td>질환·대상군 추천</td><td>변경 없음</td><td>대상군-목적 대응표(D12)</td></tr>
             </tbody>
@@ -413,11 +475,12 @@
       </p>
       <h3>이 프로토타입이 하는 일</h3>
       <ul class="about-list">
-        <li><b>조건 입력</b> 출발 지역, 치유 목적, 보행·체력 선호, 기상·대기환경</li>
-        <li><b>시설 평가</b> 1차 범위 16개 기관을 목표로, 프로필을 정리한 12곳을 4축 시연값으로 점수화</li>
-        <li><b>근거 표시</b> 시설별 근거 수준과 치유 목적별 근거 유형(효과측정 자료 / 문헌)을 함께 표시</li>
+        <li><b>조건 입력</b> 출발 권역, 치유 목적, 보행·체력 선호, 허용 이동 시간, 기상·대기 조건</li>
+        <li><b>시설 평가</b> 1차 범위 16개 기관을 목표로, 프로필을 정리한 12곳을 4축 시연값으로 점수화해 상위 5곳 제시</li>
+        <li><b>근거 표시</b> 축별 기여도(W·R·S·P)를 누적 막대로 분해하고, 시설별 근거 수준과 목적별 근거 유형을 함께 표시</li>
+        <li><b>시나리오 체험</b> 오늘 기준(쾌적·실시간)·미세먼지 나쁨·폭염·우천 프리셋으로 순위 변동과 실내 전환을 즉시 확인</li>
+        <li><b>연구자 모드</b> 가중치를 정규화 비율로 바꿔 가며 민감도(기본 가중치 대비 바뀐 순위)를 시험</li>
         <li><b>프로그램 매칭</b> 비·미세먼지 나쁨에는 실내·저강도 프로그램으로 자동 전환</li>
-        <li><b>근거 제시</b> 표고 보정 기온, 수종 구성, 이동시간 등 실제 수치로 추천 이유 설명</li>
       </ul>
       <h3>개인정보</h3>
       <p>로그인·회원가입이 없고, 입력한 조건은 브라우저 안에서 계산에만 쓰며 저장하거나 서버로 보내지 않습니다.</p>
@@ -426,13 +489,13 @@
         <li>산림청 숲나들e(sooperang.go.kr), 한국산림복지진흥원(fowi.or.kr) — 시설·프로그램 정보</li>
         <li>산림청 국립자연휴양림(foresttrip.go.kr), 지자체 치유의 숲 안내 — 운영 정보</li>
         <li>산림청 임상도 — 주임상·수종·영급 (숲별 공개자료로 요약)</li>
-        <li>기상청 단기예보, 에어코리아 — 기온·습도·강수·PM2.5 (시뮬레이터로 대체)</li>
+        <li>기상청 단기예보, 에어코리아 — 기온·습도·강수·PM2.5 (실시간 프리셋은 저장소의 env_today 스냅샷 기준)</li>
         <li>주소 좌표: 카카오맵 지오코딩 / 표고: DEM 표고값</li>
         <li>추가 6개 시설 좌표: 공공데이터포털 한국산림복지진흥원 소속기관정보(15061976)</li>
         <li>피톤치드 공개 측정자료 유무: 한국산림복지진흥원 누리집 '피톤치드 측정결과' 게시판</li>
       </ul>
       <p class="about-foot">
-        경상국립대학교 산림환경자원학과 인간환경연구실(HEL&amp;FEI) · 김건우 교수 연구실 시연용 프로토타입.
+        경상국립대학교 산림환경자원학과 인간환경연구실(FEI · HEL) · 김건우 교수 연구실 시연용 프로토타입.
         실제 서비스에서는 기상청·에어코리아 API와 임상도 GIS를 실시간 연계합니다.
       </p>
     </div>
@@ -443,6 +506,7 @@
      키를 바꾸면 index.html·region.html 두 곳을 함께 고친다. -->
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=05b17b270089fefba912f67c3a536c62&libraries=services&autoload=false"></script>
 <script src="data.js"></script>
+<script src="engine/demo-model.js"></script>
 <script src="app.js"></script>
 <script src="engine/soopgyeol-engine.js"></script>
 <script src="engine/context.js"></script>
