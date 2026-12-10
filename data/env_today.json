@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T08:42+09:00",
- "forecast_base": "20261210 0500 KST",
+ "generated_at": "2026-12-10T18:00+09:00",
+ "forecast_base": "20261210 1400 KST",
  "sources": {
   "forecast": "기상청 단기예보 조회서비스(공공데이터포털 15084084), 격자 5 km, 10~16시",
   "pm25": "한국환경공단 에어코리아 시도별 실시간 측정정보, 시도 측정소 PM2.5 중앙값(시설 인근 측정소 아님)"
@@ -14,13 +14,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 3.7,
-     "tmx": 4.0,
+     "tmp_day": 4.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.5,
+     "wsd_max": 0.8,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -29,7 +29,7 @@
      "tmx": 5.0,
      "tmn": 2.0,
      "reh": 79,
-     "wsd_max": 3.9,
+     "wsd_max": 3.5,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -40,16 +40,16 @@
      "tmx": 5.0,
      "tmn": -3.0,
      "reh": 54,
-     "wsd_max": 2.9,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 47,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 49,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경북",
    "error": null
@@ -63,12 +63,12 @@
     {
      "date": "2026-12-10",
      "tmp_day": 1.0,
-     "tmx": 1.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 92,
-     "wsd_max": 3.8,
+     "reh": 95,
+     "wsd_max": 1.6,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -77,7 +77,7 @@
      "tmx": 1.0,
      "tmn": -1.0,
      "reh": 88,
-     "wsd_max": 2.6,
+     "wsd_max": 2.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -88,7 +88,7 @@
      "tmx": 1.0,
      "tmn": -7.0,
      "reh": 63,
-     "wsd_max": 1.8,
+     "wsd_max": 1.7,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -96,8 +96,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -110,13 +110,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 5.7,
-     "tmx": 6.0,
+     "tmp_day": 6.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 1.7,
+     "wsd_max": 1.3,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -125,7 +125,7 @@
      "tmx": 8.0,
      "tmn": 3.0,
      "reh": 72,
-     "wsd_max": 4.5,
+     "wsd_max": 4.2,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -136,16 +136,16 @@
      "tmx": 7.0,
      "tmn": -2.0,
      "reh": 54,
-     "wsd_max": 2.8,
+     "wsd_max": 2.4,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 47,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 49,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경북",
    "error": null
@@ -158,13 +158,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 7.3,
-     "tmx": 8.0,
+     "tmp_day": 7.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 91,
-     "wsd_max": 4.0,
-     "pop_max": 60.0,
-     "rain_hours": 4,
+     "reh": 85,
+     "wsd_max": 3.5,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -173,7 +173,7 @@
      "tmx": 7.0,
      "tmn": 5.0,
      "reh": 75,
-     "wsd_max": 3.6,
+     "wsd_max": 3.3,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -184,16 +184,16 @@
      "tmx": 6.0,
      "tmn": 1.0,
      "reh": 59,
-     "wsd_max": 4.3,
+     "wsd_max": 4.1,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -206,13 +206,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.9,
-     "tmx": 6.0,
+     "tmp_day": 4.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 98,
-     "wsd_max": 2.7,
+     "reh": 100,
+     "wsd_max": 1.3,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -221,7 +221,7 @@
      "tmx": 7.0,
      "tmn": 0.0,
      "reh": 73,
-     "wsd_max": 5.3,
+     "wsd_max": 5.0,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -232,16 +232,16 @@
      "tmx": 7.0,
      "tmn": -4.0,
      "reh": 51,
-     "wsd_max": 3.0,
+     "wsd_max": 2.6,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 47,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 49,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경북",
    "error": null
@@ -254,13 +254,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 6.4,
-     "tmx": 7.0,
+     "tmp_day": 7.0,
+     "tmx": null,
      "tmn": null,
      "reh": 90,
-     "wsd_max": 3.2,
-     "pop_max": 60.0,
-     "rain_hours": 5,
+     "wsd_max": 1.0,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -269,7 +269,7 @@
      "tmx": 8.0,
      "tmn": 3.0,
      "reh": 72,
-     "wsd_max": 3.1,
+     "wsd_max": 2.8,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -280,16 +280,16 @@
      "tmx": 7.0,
      "tmn": -2.0,
      "reh": 55,
-     "wsd_max": 2.3,
+     "wsd_max": 2.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 2.0,
-    "n_station": 14,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.5,
+    "n_station": 12,
+    "time": "2026-12-10 17:00"
    },
    "sido": "대전",
    "error": null
@@ -302,13 +302,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 2.7,
-     "tmx": 3.0,
+     "tmp_day": 2.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 94,
-     "wsd_max": 2.2,
+     "reh": 95,
+     "wsd_max": 0.5,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -317,7 +317,7 @@
      "tmx": 6.0,
      "tmn": 2.0,
      "reh": 76,
-     "wsd_max": 2.3,
+     "wsd_max": 2.2,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -328,16 +328,16 @@
      "tmx": 5.0,
      "tmn": -5.0,
      "reh": 65,
-     "wsd_max": 2.1,
+     "wsd_max": 1.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 1.0,
-    "n_station": 93,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 101,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경기",
    "error": null
@@ -350,13 +350,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 1.9,
-     "tmx": 2.0,
+     "tmp_day": 2.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.6,
+     "wsd_max": 2.0,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -365,7 +365,7 @@
      "tmx": 5.0,
      "tmn": 1.0,
      "reh": 76,
-     "wsd_max": 2.3,
+     "wsd_max": 2.0,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -376,7 +376,7 @@
      "tmx": 4.0,
      "tmn": -9.0,
      "reh": 66,
-     "wsd_max": 2.4,
+     "wsd_max": 2.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -384,8 +384,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -398,13 +398,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 10.4,
-     "tmx": 11.0,
+     "tmp_day": 11.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 89,
-     "wsd_max": 4.2,
+     "reh": 85,
+     "wsd_max": 2.9,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -413,7 +413,7 @@
      "tmx": 13.0,
      "tmn": 6.0,
      "reh": 54,
-     "wsd_max": 4.3,
+     "wsd_max": 3.9,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -424,7 +424,7 @@
      "tmx": 12.0,
      "tmn": 1.0,
      "reh": 44,
-     "wsd_max": 4.0,
+     "wsd_max": 3.9,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -432,8 +432,8 @@
    ],
    "pm25": {
     "pm25_median": 4.0,
-    "n_station": 22,
-    "time": "2026-12-10 08:00"
+    "n_station": 23,
+    "time": "2026-12-10 17:00"
    },
    "sido": "울산",
    "error": null
@@ -446,13 +446,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 1.6,
-     "tmx": 2.0,
+     "tmp_day": 2.0,
+     "tmx": null,
      "tmn": null,
      "reh": 100,
-     "wsd_max": 2.3,
+     "wsd_max": 0.7,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -461,7 +461,7 @@
      "tmx": 3.0,
      "tmn": 0.0,
      "reh": 81,
-     "wsd_max": 4.5,
+     "wsd_max": 4.1,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -472,16 +472,16 @@
      "tmx": 5.0,
      "tmn": -4.0,
      "reh": 47,
-     "wsd_max": 3.2,
+     "wsd_max": 2.9,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 47,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 49,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경북",
    "error": null
@@ -494,13 +494,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 2.4,
-     "tmx": 3.0,
+     "tmp_day": 3.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 92,
-     "wsd_max": 2.5,
+     "reh": 90,
+     "wsd_max": 1.0,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -509,7 +509,7 @@
      "tmx": 5.0,
      "tmn": 2.0,
      "reh": 83,
-     "wsd_max": 2.6,
+     "wsd_max": 2.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -520,16 +520,16 @@
      "tmx": 4.0,
      "tmn": -3.0,
      "reh": 64,
-     "wsd_max": 1.9,
+     "wsd_max": 1.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -542,13 +542,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 6.1,
-     "tmx": 7.0,
+     "tmp_day": 7.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 89,
-     "wsd_max": 4.7,
+     "reh": 85,
+     "wsd_max": 1.7,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -557,7 +557,7 @@
      "tmx": 6.0,
      "tmn": 3.0,
      "reh": 76,
-     "wsd_max": 3.9,
+     "wsd_max": 3.6,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -568,16 +568,16 @@
      "tmx": 6.0,
      "tmn": -2.0,
      "reh": 57,
-     "wsd_max": 2.7,
+     "wsd_max": 2.3,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 48,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 6.0,
+    "n_station": 47,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충남",
    "error": null
@@ -590,13 +590,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 8.0,
-     "tmx": 9.0,
+     "tmp_day": 8.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 89,
-     "wsd_max": 2.6,
+     "reh": 85,
+     "wsd_max": 2.3,
      "pop_max": 60.0,
-     "rain_hours": 4,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -605,7 +605,7 @@
      "tmx": 9.0,
      "tmn": 4.0,
      "reh": 71,
-     "wsd_max": 3.1,
+     "wsd_max": 2.8,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -616,16 +616,16 @@
      "tmx": 9.0,
      "tmn": 0.0,
      "reh": 49,
-     "wsd_max": 3.5,
+     "wsd_max": 3.2,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -639,12 +639,12 @@
     {
      "date": "2026-12-10",
      "tmp_day": 1.0,
-     "tmx": 1.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.3,
+     "wsd_max": 0.9,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -653,7 +653,7 @@
      "tmx": 5.0,
      "tmn": 0.0,
      "reh": 84,
-     "wsd_max": 2.3,
+     "wsd_max": 2.2,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -664,16 +664,16 @@
      "tmx": 4.0,
      "tmn": -4.0,
      "reh": 67,
-     "wsd_max": 2.1,
+     "wsd_max": 1.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 1.0,
-    "n_station": 93,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 101,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경기",
    "error": null
@@ -686,13 +686,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 6.4,
-     "tmx": 7.0,
+     "tmp_day": 6.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 92,
-     "wsd_max": 4.1,
-     "pop_max": 60.0,
-     "rain_hours": 5,
+     "reh": 88,
+     "wsd_max": 3.0,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -701,7 +701,7 @@
      "tmx": 6.0,
      "tmn": 4.0,
      "reh": 79,
-     "wsd_max": 3.9,
+     "wsd_max": 3.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -712,16 +712,16 @@
      "tmx": 5.0,
      "tmn": 1.0,
      "reh": 60,
-     "wsd_max": 4.3,
+     "wsd_max": 4.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -734,13 +734,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 13.0,
-     "tmx": 16.0,
+     "tmp_day": 13.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 76,
-     "wsd_max": 4.8,
-     "pop_max": 60.0,
-     "rain_hours": 5,
+     "reh": 75,
+     "wsd_max": 3.9,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -749,7 +749,7 @@
      "tmx": 15.0,
      "tmn": 10.0,
      "reh": 64,
-     "wsd_max": 3.5,
+     "wsd_max": 3.1,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -760,16 +760,16 @@
      "tmx": 15.0,
      "tmn": 8.0,
      "reh": 61,
-     "wsd_max": 3.2,
+     "wsd_max": 2.9,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 10,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 12.0,
+    "n_station": 14,
+    "time": "2026-12-10 17:00"
    },
    "sido": "제주",
    "error": null
@@ -782,13 +782,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 5.0,
-     "tmx": 6.0,
+     "tmp_day": 5.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 97,
-     "wsd_max": 3.9,
-     "pop_max": 60.0,
-     "rain_hours": 4,
+     "reh": 95,
+     "wsd_max": 3.6,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -797,7 +797,7 @@
      "tmx": 5.0,
      "tmn": 0.0,
      "reh": 82,
-     "wsd_max": 4.1,
+     "wsd_max": 3.8,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -808,16 +808,16 @@
      "tmx": 6.0,
      "tmn": -2.0,
      "reh": 56,
-     "wsd_max": 3.3,
+     "wsd_max": 3.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -830,22 +830,22 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 8.6,
-     "tmx": 10.0,
+     "tmp_day": 9.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 92,
-     "wsd_max": 4.1,
+     "reh": 88,
+     "wsd_max": 2.5,
      "pop_max": 60.0,
-     "rain_hours": 5,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
      "date": "2026-12-11",
      "tmp_day": 9.3,
-     "tmx": 11.0,
+     "tmx": 12.0,
      "tmn": 5.0,
      "reh": 64,
-     "wsd_max": 2.9,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -856,16 +856,16 @@
      "tmx": 11.0,
      "tmn": 2.0,
      "reh": 49,
-     "wsd_max": 4.2,
+     "wsd_max": 3.8,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 2.0,
+    "n_station": 50,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경남",
    "error": null
@@ -878,13 +878,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 9.7,
-     "tmx": 11.0,
+     "tmp_day": 10.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 89,
-     "wsd_max": 3.3,
+     "reh": 85,
+     "wsd_max": 1.8,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -893,7 +893,7 @@
      "tmx": 12.0,
      "tmn": 4.0,
      "reh": 56,
-     "wsd_max": 4.0,
+     "wsd_max": 3.6,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -904,16 +904,16 @@
      "tmx": 12.0,
      "tmn": -1.0,
      "reh": 44,
-     "wsd_max": 2.9,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.5,
+    "pm25_median": 5.0,
     "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "time": "2026-12-10 17:00"
    },
    "sido": "부산",
    "error": null
@@ -927,12 +927,12 @@
     {
      "date": "2026-12-10",
      "tmp_day": 4.0,
-     "tmx": 5.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 96,
-     "wsd_max": 2.2,
+     "reh": 95,
+     "wsd_max": 1.8,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -941,7 +941,7 @@
      "tmx": 7.0,
      "tmn": 1.0,
      "reh": 71,
-     "wsd_max": 4.0,
+     "wsd_max": 3.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -952,7 +952,7 @@
      "tmx": 6.0,
      "tmn": -3.0,
      "reh": 55,
-     "wsd_max": 4.1,
+     "wsd_max": 4.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -960,8 +960,8 @@
    ],
    "pm25": {
     "pm25_median": 4.0,
-    "n_station": 26,
-    "time": "2026-12-10 08:00"
+    "n_station": 24,
+    "time": "2026-12-10 17:00"
    },
    "sido": "대구",
    "error": null
@@ -974,13 +974,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 6.4,
-     "tmx": 7.0,
+     "tmp_day": 7.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 91,
-     "wsd_max": 3.1,
-     "pop_max": 60.0,
-     "rain_hours": 5,
+     "reh": 90,
+     "wsd_max": 1.0,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -989,7 +989,7 @@
      "tmx": 7.0,
      "tmn": 3.0,
      "reh": 73,
-     "wsd_max": 3.2,
+     "wsd_max": 2.9,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1000,16 +1000,16 @@
      "tmx": 7.0,
      "tmn": -1.0,
      "reh": 56,
-     "wsd_max": 2.1,
+     "wsd_max": 1.8,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 2.0,
-    "n_station": 14,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.5,
+    "n_station": 12,
+    "time": "2026-12-10 17:00"
    },
    "sido": "대전",
    "error": null
@@ -1022,13 +1022,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 3.9,
-     "tmx": 4.0,
+     "tmp_day": 4.0,
+     "tmx": null,
      "tmn": null,
      "reh": 90,
-     "wsd_max": 3.1,
+     "wsd_max": 1.7,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1037,7 +1037,7 @@
      "tmx": 6.0,
      "tmn": 0.0,
      "reh": 75,
-     "wsd_max": 2.1,
+     "wsd_max": 1.8,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1048,16 +1048,16 @@
      "tmx": 5.0,
      "tmn": -5.0,
      "reh": 61,
-     "wsd_max": 1.8,
+     "wsd_max": 1.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 1.0,
-    "n_station": 93,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 101,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경기",
    "error": null
@@ -1070,13 +1070,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 2.3,
-     "tmx": 3.0,
+     "tmp_day": 3.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 94,
-     "wsd_max": 2.3,
+     "reh": 92,
+     "wsd_max": 1.1,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1085,7 +1085,7 @@
      "tmx": 6.0,
      "tmn": 1.0,
      "reh": 79,
-     "wsd_max": 2.3,
+     "wsd_max": 2.0,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -1096,16 +1096,16 @@
      "tmx": 5.0,
      "tmn": -4.0,
      "reh": 65,
-     "wsd_max": 1.9,
+     "wsd_max": 1.6,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 1.0,
-    "n_station": 93,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 101,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경기",
    "error": null
@@ -1118,13 +1118,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 0.7,
-     "tmx": 1.0,
+     "tmp_day": 1.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 3.3,
+     "wsd_max": 1.8,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1133,7 +1133,7 @@
      "tmx": 4.0,
      "tmn": -1.0,
      "reh": 85,
-     "wsd_max": 2.3,
+     "wsd_max": 2.0,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1144,16 +1144,16 @@
      "tmx": 3.0,
      "tmn": -6.0,
      "reh": 65,
-     "wsd_max": 1.7,
+     "wsd_max": 1.3,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 1.0,
-    "n_station": 93,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 101,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경기",
    "error": null
@@ -1166,13 +1166,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 6.4,
-     "tmx": 7.0,
+     "tmp_day": 7.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 87,
-     "wsd_max": 3.9,
+     "reh": 90,
+     "wsd_max": 2.7,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1181,7 +1181,7 @@
      "tmx": 9.0,
      "tmn": 3.0,
      "reh": 61,
-     "wsd_max": 3.7,
+     "wsd_max": 3.4,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1192,7 +1192,7 @@
      "tmx": 9.0,
      "tmn": -2.0,
      "reh": 55,
-     "wsd_max": 2.8,
+     "wsd_max": 2.7,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1200,8 +1200,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -1214,13 +1214,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 2.3,
-     "tmx": 3.0,
+     "tmp_day": 2.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 99,
-     "wsd_max": 2.1,
+     "reh": 100,
+     "wsd_max": 1.1,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1229,7 +1229,7 @@
      "tmx": 3.0,
      "tmn": 0.0,
      "reh": 86,
-     "wsd_max": 2.9,
+     "wsd_max": 2.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -1248,8 +1248,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -1262,13 +1262,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 1.3,
-     "tmx": 2.0,
+     "tmp_day": 1.5,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 3.0,
+     "wsd_max": 1.8,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1288,7 +1288,7 @@
      "tmx": 3.0,
      "tmn": -8.0,
      "reh": 65,
-     "wsd_max": 2.3,
+     "wsd_max": 2.1,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1296,8 +1296,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -1310,13 +1310,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 2.9,
-     "tmx": 3.0,
+     "tmp_day": 3.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 92,
-     "wsd_max": 2.1,
+     "reh": 90,
+     "wsd_max": 1.1,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1336,7 +1336,7 @@
      "tmx": 5.0,
      "tmn": -3.0,
      "reh": 61,
-     "wsd_max": 2.1,
+     "wsd_max": 1.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1344,8 +1344,8 @@
    ],
    "pm25": {
     "pm25_median": 3.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "강원",
    "error": null
@@ -1358,13 +1358,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 5.4,
-     "tmx": 7.0,
+     "tmp_day": 6.0,
+     "tmx": null,
      "tmn": null,
      "reh": 90,
-     "wsd_max": 2.0,
+     "wsd_max": 0.5,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -1373,7 +1373,7 @@
      "tmx": 8.0,
      "tmn": 3.0,
      "reh": 72,
-     "wsd_max": 2.7,
+     "wsd_max": 2.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -1384,16 +1384,16 @@
      "tmx": 7.0,
      "tmn": -3.0,
      "reh": 60,
-     "wsd_max": 2.0,
+     "wsd_max": 1.8,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -1406,13 +1406,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.6,
-     "tmx": 6.0,
+     "tmp_day": 5.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.9,
-     "pop_max": 60.0,
-     "rain_hours": 5,
+     "wsd_max": 1.0,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1421,7 +1421,7 @@
      "tmx": 6.0,
      "tmn": 3.0,
      "reh": 77,
-     "wsd_max": 3.5,
+     "wsd_max": 3.1,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1432,16 +1432,16 @@
      "tmx": 6.0,
      "tmn": -2.0,
      "reh": 58,
-     "wsd_max": 2.1,
+     "wsd_max": 1.8,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -1454,13 +1454,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 3.3,
-     "tmx": 4.0,
+     "tmp_day": 4.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 3.2,
+     "wsd_max": 1.3,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -1469,7 +1469,7 @@
      "tmx": 4.0,
      "tmn": 1.0,
      "reh": 84,
-     "wsd_max": 3.9,
+     "wsd_max": 3.5,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1480,16 +1480,16 @@
      "tmx": 5.0,
      "tmn": -3.0,
      "reh": 59,
-     "wsd_max": 2.3,
+     "wsd_max": 2.2,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -1502,13 +1502,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.0,
-     "tmx": 5.0,
+     "tmp_day": 5.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 3.7,
+     "wsd_max": 1.2,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1517,7 +1517,7 @@
      "tmx": 7.0,
      "tmn": 1.0,
      "reh": 78,
-     "wsd_max": 3.6,
+     "wsd_max": 3.3,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1528,16 +1528,16 @@
      "tmx": 5.0,
      "tmn": -4.0,
      "reh": 59,
-     "wsd_max": 2.1,
+     "wsd_max": 1.8,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -1550,13 +1550,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 5.4,
-     "tmx": 6.0,
+     "tmp_day": 6.0,
+     "tmx": null,
      "tmn": null,
      "reh": 88,
-     "wsd_max": 3.5,
+     "wsd_max": 1.8,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -1565,7 +1565,7 @@
      "tmx": 7.0,
      "tmn": 2.0,
      "reh": 73,
-     "wsd_max": 3.2,
+     "wsd_max": 2.9,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1576,16 +1576,16 @@
      "tmx": 6.0,
      "tmn": -3.0,
      "reh": 58,
-     "wsd_max": 2.6,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 32,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 5.0,
+    "n_station": 33,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충북",
    "error": null
@@ -1598,13 +1598,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 7.6,
-     "tmx": 9.0,
+     "tmp_day": 8.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 91,
-     "wsd_max": 4.7,
-     "pop_max": 60.0,
-     "rain_hours": 3,
+     "reh": 88,
+     "wsd_max": 4.4,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1613,7 +1613,7 @@
      "tmx": 8.0,
      "tmn": 4.0,
      "reh": 71,
-     "wsd_max": 4.6,
+     "wsd_max": 4.2,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1624,16 +1624,16 @@
      "tmx": 8.0,
      "tmn": 0.0,
      "reh": 56,
-     "wsd_max": 3.0,
+     "wsd_max": 2.7,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 48,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 6.0,
+    "n_station": 47,
+    "time": "2026-12-10 17:00"
    },
    "sido": "충남",
    "error": null
@@ -1646,13 +1646,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 8.9,
-     "tmx": 10.0,
+     "tmp_day": 9.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 84,
-     "wsd_max": 4.5,
-     "pop_max": 60.0,
-     "rain_hours": 1,
+     "reh": 75,
+     "wsd_max": 3.9,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1661,7 +1661,7 @@
      "tmx": 9.0,
      "tmn": 4.0,
      "reh": 70,
-     "wsd_max": 5.2,
+     "wsd_max": 4.9,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1672,16 +1672,16 @@
      "tmx": 9.0,
      "tmn": 2.0,
      "reh": 55,
-     "wsd_max": 4.3,
+     "wsd_max": 4.2,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -1694,13 +1694,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 9.6,
-     "tmx": 11.0,
+     "tmp_day": 10.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 87,
-     "wsd_max": 4.1,
-     "pop_max": 60.0,
-     "rain_hours": 3,
+     "reh": 80,
+     "wsd_max": 3.8,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1709,7 +1709,7 @@
      "tmx": 11.0,
      "tmn": 5.0,
      "reh": 64,
-     "wsd_max": 5.3,
+     "wsd_max": 5.0,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1720,16 +1720,16 @@
      "tmx": 11.0,
      "tmn": 2.0,
      "reh": 48,
-     "wsd_max": 3.3,
+     "wsd_max": 3.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -1742,13 +1742,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 8.7,
-     "tmx": 10.0,
+     "tmp_day": 9.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 86,
-     "wsd_max": 4.4,
-     "pop_max": 60.0,
-     "rain_hours": 2,
+     "reh": 78,
+     "wsd_max": 3.6,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1757,7 +1757,7 @@
      "tmx": 9.0,
      "tmn": 4.0,
      "reh": 66,
-     "wsd_max": 5.3,
+     "wsd_max": 5.0,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -1768,16 +1768,16 @@
      "tmx": 10.0,
      "tmn": 2.0,
      "reh": 46,
-     "wsd_max": 4.1,
+     "wsd_max": 4.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -1790,13 +1790,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 7.1,
-     "tmx": 8.0,
+     "tmp_day": 7.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 96,
-     "wsd_max": 3.4,
-     "pop_max": 60.0,
-     "rain_hours": 4,
+     "reh": 95,
+     "wsd_max": 3.0,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1805,7 +1805,7 @@
      "tmx": 9.0,
      "tmn": 4.0,
      "reh": 66,
-     "wsd_max": 4.9,
+     "wsd_max": 4.5,
      "pop_max": 20.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -1816,16 +1816,16 @@
      "tmx": 9.0,
      "tmn": -1.0,
      "reh": 44,
-     "wsd_max": 1.6,
+     "wsd_max": 1.3,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -1838,13 +1838,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 9.0,
-     "tmx": 10.0,
+     "tmp_day": 9.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 86,
-     "wsd_max": 4.0,
-     "pop_max": 60.0,
-     "rain_hours": 3,
+     "reh": 75,
+     "wsd_max": 3.6,
+     "pop_max": 30.0,
+     "rain_hours": 0,
      "sky_mode": 4
     },
     {
@@ -1853,7 +1853,7 @@
      "tmx": 10.0,
      "tmn": 5.0,
      "reh": 68,
-     "wsd_max": 4.4,
+     "wsd_max": 4.0,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -1864,16 +1864,16 @@
      "tmx": 10.0,
      "tmn": 2.0,
      "reh": 49,
-     "wsd_max": 3.8,
+     "wsd_max": 3.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 7.0,
+    "n_station": 48,
+    "time": "2026-12-10 17:00"
    },
    "sido": "전남",
    "error": null
@@ -1887,12 +1887,12 @@
     {
      "date": "2026-12-10",
      "tmp_day": 6.0,
-     "tmx": 7.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 4.9,
+     "wsd_max": 3.0,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
@@ -1901,7 +1901,7 @@
      "tmx": 9.0,
      "tmn": 3.0,
      "reh": 64,
-     "wsd_max": 4.6,
+     "wsd_max": 4.3,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1912,16 +1912,16 @@
      "tmx": 9.0,
      "tmn": 0.0,
      "reh": 50,
-     "wsd_max": 2.9,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 4.0,
-    "n_station": 47,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 3.0,
+    "n_station": 49,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경북",
    "error": null
@@ -1934,13 +1934,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 8.9,
-     "tmx": 10.0,
+     "tmp_day": 9.0,
+     "tmx": null,
      "tmn": null,
-     "reh": 91,
-     "wsd_max": 2.5,
+     "reh": 88,
+     "wsd_max": 2.1,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -1949,7 +1949,7 @@
      "tmx": 11.0,
      "tmn": 4.0,
      "reh": 61,
-     "wsd_max": 4.3,
+     "wsd_max": 4.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
@@ -1960,16 +1960,16 @@
      "tmx": 10.0,
      "tmn": 1.0,
      "reh": 46,
-     "wsd_max": 3.8,
+     "wsd_max": 3.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 2.0,
+    "n_station": 50,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경남",
    "error": null
@@ -1982,22 +1982,22 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.1,
-     "tmx": 7.0,
+     "tmp_day": 5.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.6,
+     "wsd_max": 2.5,
      "pop_max": 60.0,
-     "rain_hours": 6,
+     "rain_hours": 1,
      "sky_mode": 4
     },
     {
      "date": "2026-12-11",
      "tmp_day": 3.1,
-     "tmx": 6.0,
+     "tmx": 7.0,
      "tmn": 2.0,
      "reh": 79,
-     "wsd_max": 4.1,
+     "wsd_max": 3.8,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 3
@@ -2008,16 +2008,16 @@
      "tmx": 9.0,
      "tmn": -2.0,
      "reh": 44,
-     "wsd_max": 2.8,
+     "wsd_max": 2.5,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 2.0,
+    "n_station": 50,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경남",
    "error": null
@@ -2030,13 +2030,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.0,
-     "tmx": 5.0,
+     "tmp_day": 5.0,
+     "tmx": null,
      "tmn": null,
      "reh": 95,
-     "wsd_max": 2.3,
+     "wsd_max": 0.7,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -2045,7 +2045,7 @@
      "tmx": 6.0,
      "tmn": 2.0,
      "reh": 70,
-     "wsd_max": 4.7,
+     "wsd_max": 4.3,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -2056,16 +2056,16 @@
      "tmx": 7.0,
      "tmn": -3.0,
      "reh": 47,
-     "wsd_max": 3.3,
+     "wsd_max": 3.0,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 2.0,
+    "n_station": 50,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경남",
    "error": null
@@ -2078,13 +2078,13 @@
    "days": [
     {
      "date": "2026-12-10",
-     "tmp_day": 4.7,
-     "tmx": 6.0,
+     "tmp_day": 5.5,
+     "tmx": null,
      "tmn": null,
-     "reh": 94,
-     "wsd_max": 2.3,
+     "reh": 92,
+     "wsd_max": 1.0,
      "pop_max": 60.0,
-     "rain_hours": 7,
+     "rain_hours": 2,
      "sky_mode": 4
     },
     {
@@ -2093,7 +2093,7 @@
      "tmx": 7.0,
      "tmn": 2.0,
      "reh": 66,
-     "wsd_max": 4.4,
+     "wsd_max": 4.1,
      "pop_max": 30.0,
      "rain_hours": 0,
      "sky_mode": 4
@@ -2104,16 +2104,16 @@
      "tmx": 8.0,
      "tmn": -3.0,
      "reh": 49,
-     "wsd_max": 3.0,
+     "wsd_max": 2.7,
      "pop_max": 0.0,
      "rain_hours": 0,
      "sky_mode": 1
     }
    ],
    "pm25": {
-    "pm25_median": 3.0,
-    "n_station": 45,
-    "time": "2026-12-10 08:00"
+    "pm25_median": 2.0,
+    "n_station": 50,
+    "time": "2026-12-10 17:00"
    },
    "sido": "경남",
    "error": null
