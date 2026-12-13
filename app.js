@@ -23,8 +23,21 @@
     rank: null,
     results: [],
     selectedId: null,
-    view: 'list'
+    view: 'list',
+    types: [],                // 비어 있으면 전체 유형
+    curatedOnly: false        // true면 상세 프로필 12곳만
   };
+
+  /* v0.9: 추천 대상 = 상세 프로필 12곳 + 유형 기본값 시설(data-expanded.js) */
+  var P = window.SoopProfile;
+  var ALL = [];
+  function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
+  var TYPE_COLOR = {};
+  P.TYPE_KEYS.forEach(function (k) { TYPE_COLOR[k] = P.TYPES[k].color; });
+  function typeLabel(f) { return P.TYPES[f.type] ? P.TYPES[f.type].label : '시설'; }
+  function typeBadge(f) {
+    return '<span class="type-badge" style="--tc:' + (TYPE_COLOR[f.type] || '#777') + '">' + esc(typeLabel(f)) + '</span>';
+  }
 
   var model = null;
   var HOURS_OPTIONS = [
@@ -58,6 +71,10 @@
   function kakaoName(f) { return encodeURIComponent(String(f.name).replace(/,/g, ' ')); }
   function naverRoute(f) {
     /* 네이버 지도 길찾기: 도착지 이름·좌표를 함께 넘긴다(출발지는 사용자가 고른다) */
+    if (f.lat == null || f.lng == null) {
+      /* 좌표가 없는 시설은 주소(없으면 이름)로 검색 화면을 연다 */
+      return 'https://map.naver.com/p/search/' + encodeURIComponent(f.address || f.name);
+    }
     return 'https://map.naver.com/p/directions/-/' + f.lng + ',' + f.lat + ',' + kakaoName(f) + '/-/car';
   }
   var SOOPERANG = 'https://www.sooperang.go.kr/main.do';
@@ -96,6 +113,7 @@
       return '<button class="chip" role="radio" data-hours="' + h.key + '" aria-checked="' + on + '">' + h.label + '</button>';
     }).join('');
 
+    renderTypeChips();
     el('#pm-group').innerHTML = Object.keys(PM_LEVELS).map(function (k) {
       var p = PM_LEVELS[k];
       return '<button class="seg-btn" role="radio" data-pm="' + p.key + '" aria-checked="' + (state.env.pm === p.key) + '" title="' + p.value + '">' + p.label + '</button>';
@@ -103,6 +121,19 @@
 
     renderPresets();
     renderPmMini();
+  }
+
+  function renderTypeChips() {
+    var box = el('#type-group');
+    if (!box) return;
+    var counts = P.countByType(ALL);
+    box.innerHTML = '<button class="chip" role="checkbox" data-type="all">전체 <small>' + ALL.length + '</small></button>' +
+      P.TYPE_KEYS.map(function (k) {
+        var n = counts[k] || 0;
+        return '<button class="chip" role="checkbox" data-type="' + k + '"' + (n ? '' : ' disabled title="자료 확보 전: 공식 등급·자연환경 기준을 통과한 시설을 아직 넣지 않았습니다."') + '>' +
+          '<i class="type-dot" style="background:' + TYPE_COLOR[k] + '"></i>' + esc(P.TYPES[k].label) +
+          ' <small>' + (n ? n : '자료 확보 전') + '</small></button>';
+      }).join('');
   }
 
   function renderPresets() {
@@ -152,6 +183,11 @@
     });
     els('#preset-group .preset').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scenario === state.scenario)); });
     els('#pm-group .seg-btn').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.pm === state.env.pm)); });
+    els('#type-group .chip').forEach(function (b) {
+      var on = b.dataset.type === 'all' ? !state.types.length : state.types.indexOf(b.dataset.type) >= 0;
+      b.setAttribute('aria-checked', String(on));
+    });
+    if (el('#curated-only')) el('#curated-only').checked = !!state.curatedOnly;
     renderPmMini();
 
     el('#temp').value = state.env.temp;
@@ -165,12 +201,13 @@
     fillRange('#humidity');
 
     var pm = PM_LEVELS[state.env.pm];
-    var avgEff = FORESTS.reduce(function (a, f) { return a + model.effectiveTemp(f, state.env); }, 0) / FORESTS.length;
+    var withElev = ALL.filter(function (f) { return f.elevation && f.elevation.base != null; });
+    var avgEff = withElev.reduce(function (a, f) { return a + model.effectiveTemp(f, state.env); }, 0) / (withElev.length || 1);
     el('#env-readout').innerHTML =
       '<span><b>' + state.env.temp + '℃</b> / <b>' + state.env.humidity + '%</b></span>' +
       '<span>PM2.5 <b class="' + (state.env.pm === 'bad' ? 'warn' : '') + '">' + pm.label + '</b></span>' +
       '<span>' + (state.env.rain ? '<b class="warn">강수</b>' : '강수 없음') + ' · 풍속 <b>' + state.env.wind + 'm/s</b></span>' +
-      '<span>평균 표고 보정 체감 <b>' + avgEff.toFixed(1) + '℃</b></span>';
+      '<span>평균 표고 보정 체감 <b>' + avgEff.toFixed(1) + '℃</b> <small>(표고 확보 ' + withElev.length + '곳)</small></span>';
   }
 
   function fillRange(sel) {
@@ -261,9 +298,12 @@
 
     var flags =
       '<span class="wx-badge ' + (indoor ? 'in' : 'out') + '" title="' + esc(prog.headline || '기상 조건이 활동에 무리가 없습니다.') + '">' + prog.badge + '</span>' +
-      evidenceBadge(f.evidence) +
-      '<span class="tag">' + esc(f.forestType) + '</span>' +
-      '<span class="tag">' + esc(f.species[0].name) + ' ' + f.species[0].pct + '%</span>' +
+      typeBadge(f) +
+      (f.profileLevel === 'type' ? '<span class="ev-badge ev-typed" title="' + esc(EVIDENCE_LEVELS.typed.desc) + '">유형 기본값</span>' : '') +
+      (f.evidence !== 'typed' ? evidenceBadge(f.evidence) : '') +
+      (f.forestType && f.forestType !== '미상' ? '<span class="tag">' + esc(f.forestType) + '</span>' : '') +
+      (f.species && f.species.length ? '<span class="tag">' + esc(f.species[0].name) + ' ' + f.species[0].pct + '%</span>' : '') +
+      (f.treeCover != null && f.profileLevel === 'type' ? '<span class="tag env">수관 피복 ' + f.treeCover + '%</span>' : '') +
       '<span class="tag">' + esc(f.elevation.range) + '</span>' +
       (f.barrierFree ? '<span class="tag env">무장애 데크</span>' : '');
 
@@ -301,11 +341,13 @@
       '<div class="tc-actions">' +
         '<button class="mini-btn" data-focus="' + f.id + '">지도에서 보기</button>' +
         '<button class="mini-btn primary" data-detail="' + f.id + '">상세 보기</button>' +
-        '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener" title="숲나들e(숲e랑)에서 시설명으로 예약·시설 안내 확인">숲나들e 예약</a>' +
-        '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener" title="네이버 지도 길찾기">네이버 길찾기</a>' +
+        (isForestType(f) ? '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener" title="숲나들e(숲e랑)에서 시설명으로 예약·시설 안내 확인">숲나들e 예약</a>' : '') +
+        '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener" title="네이버 지도 길찾기">' + (f.lat == null ? '네이버 지도 검색' : '네이버 길찾기') + '</a>' +
       '</div>' +
     '</article>';
   }
+
+  function isForestType(f) { return f.type !== 'hotel' && f.type !== 'resort'; }
 
   function renderResults() {
     var top = state.rank.top;
@@ -323,13 +365,15 @@
 
     el('#results').innerHTML = top.length
       ? top.map(cardHTML).join('')
-      : '<p class="empty-state">이 조건에 맞는 시설이 없습니다. 허용 이동 시간을 늘리거나 보행 조건을 바꿔 보세요.</p>';
+      : '<p class="empty-state">이 조건에 맞는 시설이 없습니다. 시설 유형을 더 고르거나 허용 이동 시간을 늘려 보세요.</p>';
 
     var foot = [];
     if (state.rank.excluded.length) {
       foot.push('허용 이동 시간(편도 ' + state.maxHours + '시간) 초과로 <b>' + state.rank.excluded.length + '곳</b>을 목록에서 제외했습니다 — ' +
-        state.rank.excluded.map(function (x) { return esc(x.forest.short) + '(' + x.region.hours + '시간)'; }).join(', ') + '.');
+        state.rank.excluded.slice(0, 8).map(function (x) { return esc(x.forest.short) + '(' + x.region.hours + '시간)'; }).join(', ') +
+        (state.rank.excluded.length > 8 ? ' 외 ' + (state.rank.excluded.length - 8) + '곳' : '') + '.');
     }
+    foot.push('평가 대상 ' + state.rank.all.length + '곳 중 상위 ' + TOP_N + '곳입니다. 이동 시간은 출발 권역과 시설 권역 사이의 대표값이라 같은 권역 안 시설끼리는 차이가 없습니다.');
     foot.push('1~5번은 순서일 뿐, ◎(비슷하게 잘 맞음) 안에서는 시연값의 불확실성 때문에 순서 차이를 구분할 수 없습니다.');
     el('#list-foot').innerHTML = foot.join(' ');
 
@@ -354,12 +398,29 @@
   function renderPending() {
     var box = el('#pending-list');
     if (!box) return;
-    box.innerHTML = PENDING_FACILITIES.map(function (p) {
-      return '<li><b>' + esc(p.name) + '</b> <span class="pid">' + esc(p.facilityId || '') + '</span>' +
-        '<span class="paddr">' + esc(p.region) + ' · ' + esc(p.address) + '</span>' +
-        '<span class="pnote">' + (p.phyto === 'posted' ? '피톤치드 공개 측정자료 게시 확인' : '피톤치드 공개자료 미확인') + '</span></li>';
-    }).join('') +
-      '<li class="unknown"><b>미확인 ' + SERVICE_SCOPE.unknown + '곳</b><span class="paddr">' + esc(SERVICE_SCOPE.note) + '</span></li>';
+    var counts = P.countByType(ALL);
+    var meta = (typeof EXTRA_META !== 'undefined') ? EXTRA_META : {};
+    var html = P.TYPE_KEYS.map(function (k) {
+      var n = counts[k] || 0;
+      var curated = ALL.filter(function (f) { return f.type === k && f.profileLevel !== 'type'; }).length;
+      return '<li><b><i class="type-dot" style="background:' + TYPE_COLOR[k] + '"></i>' + esc(P.TYPES[k].label) + ' ' + n + '곳</b>' +
+        '<span class="paddr">' + (n ? '상세 프로필 ' + curated + '곳 · 유형 기본값 ' + (n - curated) + '곳' : '자료 확보 전') + '</span>' +
+        '</li>';
+    }).join('');
+    var noCoord = ALL.filter(function (f) { return !f.mappable && f.lat == null; });
+    if (noCoord.length) {
+      html += '<li class="unknown"><b>좌표 미확보 ' + noCoord.length + '곳</b><span class="paddr">추천 목록에는 나오지만 지도에는 표시하지 않습니다 — ' +
+        noCoord.map(function (f) { return esc(f.short); }).join(', ') + '</span></li>';
+    }
+    (meta.excluded || []).forEach(function (x) {
+      html += '<li class="unknown"><b>제외: ' + esc(x.name) + '</b><span class="paddr">' + esc(x.reason) + '</span></li>';
+    });
+    var sc = meta.stays_criteria;
+    if (sc) {
+      html += '<li class="unknown"><b>호텔·리조트 포함 기준</b><span class="paddr">호텔: ' + esc(sc.hotel_grade) + '</span>' +
+        '<span class="paddr">리조트: ' + esc(sc.resort) + '</span><span class="paddr">자연환경: ' + esc(sc.nature) + '</span></li>';
+    }
+    box.innerHTML = html;
   }
 
   /* =========================================================================
@@ -391,11 +452,11 @@
       box.innerHTML = '<b>기본 가중치와 TOP ' + TOP_N + '가 같습니다.</b> 이 조건에서는 가중치를 조금 바꿔도 추천이 흔들리지 않습니다.';
     } else {
       var entered = s.entered.map(function (id) {
-        var f = FORESTS.filter(function (x) { return x.id === id; })[0];
+        var f = byId(id);
         return f ? esc(f.short) : id;
       }).join(', ');
       var left = s.left.map(function (id) {
-        var f = FORESTS.filter(function (x) { return x.id === id; })[0];
+        var f = byId(id);
         return f ? esc(f.short) : id;
       }).join(', ');
       box.className = 'wt-sens changed';
@@ -498,7 +559,7 @@
 
   function fitKorea() {
     if (!map) return;
-    fitToBounds(boundsOf(FORESTS.concat(PENDING_FACILITIES).map(function (f) { return [f.lat, f.lng]; })), 14);
+    fitToBounds(boundsOf(ALL.filter(function (f) { return f.lat != null && f.lng != null; }).map(function (f) { return [f.lat, f.lng]; })), 14);
   }
 
   function makeNode(html) {
@@ -508,7 +569,7 @@
   }
 
   function pinHTML(r, isTop) {
-    if (!isTop) return '<span class="pin rest"></span>';
+    if (!isTop) return '<span class="pin rest typed" style="--tc:' + (TYPE_COLOR[r.forest.type] || '#777') + '"></span>';
     var n = Math.min(r.order, 5);
     return '<span class="kpin"><span class="pin rank r' + n + '"><span>' + r.order + '</span></span></span>';
   }
@@ -519,7 +580,7 @@
     var node = makeNode('<div class="kpop-wrap"><div class="kpop">' +
       '<button class="kpop-close" type="button" aria-label="닫기">×</button>' +
       '<div class="pop-name"><span class="pop-rank r' + Math.min(r.order, 5) + '">' + r.order + '</span>' + esc(f.name) + ' <small>' + r.grade.label + '</small></div>' +
-      '<div class="pop-meta">' + esc(f.sido) + ' ' + esc(f.sigungu) + ' · 종합 <span class="pop-score">' + round(r.total) + '점</span></div>' +
+      '<div class="pop-meta">' + esc(typeLabel(f)) + ' · ' + esc(f.sido) + ' ' + esc(f.sigungu) + ' · 종합 <span class="pop-score">' + round(r.total) + '점</span></div>' +
       '<div class="pop-meta">' + prog.badge + ' · 추천 프로그램: ' + esc(prog.items[0] ? prog.items[0].name : '-') + '</div>' +
       '<div class="pop-actions">' +
         '<button class="pop-btn" type="button" data-card>카드에서 보기</button>' +
@@ -544,6 +605,7 @@
 
     state.rank.all.forEach(function (r) {
       var f = r.forest;
+      if (f.lat == null || f.lng == null) return;   // 좌표 미확보 시설은 목록에만
       var isTop = r.graded && r.order <= TOP_N;
       var position = new km.LatLng(f.lat, f.lng);
       var node = makeNode(pinHTML(r, isTop));
@@ -570,22 +632,6 @@
       markers[f.id] = { overlay: overlay, node: node, position: position, result: r };
     });
 
-    PENDING_FACILITIES.forEach(function (p) {
-      var position = new km.LatLng(p.lat, p.lng);
-      var node = makeNode('<span class="pin pending"></span>');
-      node.style.cursor = 'pointer';
-      node.setAttribute('title', p.name + ' (프로필 구축 전)');
-      node.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        lastOverlayClick = Date.now();
-        openPendingPopup(p);
-      });
-      var overlay = new km.CustomOverlay({
-        position: position, content: node, xAnchor: 0.5, yAnchor: 0.5, zIndex: 5, clickable: true
-      });
-      overlay.setMap(map);
-      markers['pending:' + p.facilityId] = { overlay: overlay, node: node, position: position };
-    });
   }
 
   function openPopup(r) {
@@ -596,25 +642,6 @@
     closePopup();
     popupOverlay = new km.CustomOverlay({
       position: m.position, content: popupContent(r), xAnchor: 0.5, yAnchor: 1, zIndex: 3000, clickable: true
-    });
-    popupOverlay.setMap(map);
-  }
-
-  function openPendingPopup(p) {
-    if (!map) return;
-    var km = kakaoSdk();
-    var m = markers['pending:' + p.facilityId];
-    if (!m) return;
-    closePopup();
-    var node = makeNode('<div class="kpop-wrap"><div class="kpop">' +
-      '<button class="kpop-close" type="button" aria-label="닫기">×</button>' +
-      '<div class="pop-name">' + esc(p.name) + '</div>' +
-      '<div class="pop-meta">' + esc(p.address) + '</div>' +
-      '<div class="pop-meta">1차 범위 기관 · 시설 프로필 구축 전이라 점수를 계산하지 않았습니다.</div>' +
-    '</div></div>');
-    node.querySelector('.kpop-close').addEventListener('click', closePopup);
-    popupOverlay = new km.CustomOverlay({
-      position: m.position, content: node, xAnchor: 0.5, yAnchor: 1, zIndex: 3000, clickable: true
     });
     popupOverlay.setMap(map);
   }
@@ -636,17 +663,12 @@
     var box = el('#map');
     box.innerHTML = '<div class="map-fallback">' +
       '<span class="fb-note">지도 라이브러리를 불러오지 못해 좌표 기반 간이 지도로 표시합니다.</span>' +
-      FORESTS.map(function (f) {
-        var r = state.rank.all.filter(function (x) { return x.forest.id === f.id; })[0] || { order: 99, total: 0, graded: false };
+      state.rank.all.filter(function (r) { return r.forest.lat != null && r.forest.lng != null; }).map(function (r) {
+        var f = r.forest;
         var isTop = r.graded && r.order <= TOP_N;
         var x = ((f.lng - 125.6) / (129.6 - 125.6)) * 100;
         var y = ((38.4 - f.lat) / (38.4 - 33.1)) * 100;
-        return '<span class="fb-dot ' + (isTop ? 'top' : '') + '" style="left:' + x + '%;top:' + y + '%" title="' + esc(f.name) + '">' + (isTop ? r.order : '') + '</span>';
-      }).join('') +
-      PENDING_FACILITIES.map(function (p) {
-        var x = ((p.lng - 125.6) / (129.6 - 125.6)) * 100;
-        var y = ((38.4 - p.lat) / (38.4 - 33.1)) * 100;
-        return '<span class="fb-dot pending" style="left:' + x + '%;top:' + y + '%" title="' + esc(p.name) + '(프로필 구축 전)"></span>';
+        return '<span class="fb-dot ' + (isTop ? 'top' : 'typed') + '" style="left:' + x + '%;top:' + y + '%;' + (isTop ? '' : '--tc:' + (TYPE_COLOR[f.type] || '#777')) + '" title="' + esc(f.name + ' · ' + typeLabel(f)) + '">' + (isTop ? r.order : '') + '</span>';
       }).join('') +
       '</div>';
   }
@@ -677,6 +699,8 @@
 
   /* 카드에서 '지도에서 보기' */
   function focusForest(id, openDetail) {
+    var ff = byId(id);
+    if (ff && (ff.lat == null || ff.lng == null)) { openDetailModal(id); return; }
     if (state.view === 'map' || window.innerWidth <= 900) setView('map');
     var m = focusOnForest(id, 7);
     if (m && m.result && m.result.graded) openPopup(m.result);
@@ -705,7 +729,7 @@
     var eff = model.effectiveTemp(f, env);
     var notes = [];
     if (env.temp >= 26) {
-      notes.push('<div class="wnote hot"><b>고온 시</b>체감 ' + eff.toFixed(1) + '℃ · 수관울폐도 ' + f.canopy + '의 차광과 계곡·실내 휴식 동선을 활용하세요. 한낮(12~15시) 장거리 코스는 피하는 것이 좋습니다.</div>');
+      notes.push('<div class="wnote hot"><b>고온 시</b>체감 ' + eff.toFixed(1) + '℃ · 수관울폐도 ' + esc(f.canopy || '미상') + '의 차광과 계곡·실내 휴식 동선을 활용하세요. 한낮(12~15시) 장거리 코스는 피하는 것이 좋습니다.</div>');
     } else if (eff <= 12) {
       notes.push('<div class="wnote"><b>서늘한 시기</b>숲 체감 ' + eff.toFixed(1) + '℃로 도심보다 낮습니다. 겹겹이 입고 장갑을 준비하며, 긴 코스보다 1시간 안팎의 짧은 숲길을 권합니다.</div>');
     } else if (eff <= 26) {
@@ -735,11 +759,12 @@
     var rs = D.reasons(r, prog, state, { purposes: PURPOSES, walkLabel: WALK_PREFS[state.walk].label, demoTag: DEMO });
     var c = D.contributions(r, state.weights);
 
-    var speciesHTML = f.species.map(function (s) {
+    var speciesHTML = (f.species || []).length ? f.species.map(function (s) {
       return '<div class="species-row"><span>' + esc(s.name) + '</span>' +
         '<span class="species-track"><span class="species-fill" style="width:' + s.pct + '%"></span></span>' +
         '<span class="species-val">' + s.pct + '%</span></div>';
-    }).join('');
+    }).join('') : '<p class="ev-note">임상도(수종 구성) 정보는 아직 구축하지 않았습니다.' +
+      (f.treeCover != null ? ' 반경 1 km 수관 피복률은 <b>' + f.treeCover + '%</b>입니다(ESA WorldCover 2021).' : '') + '</p>';
 
     var programsHTML = f.programs.map(function (p) {
       return '<div class="prog-item">' +
@@ -754,14 +779,15 @@
     el('#detail-body').innerHTML =
       '<div class="detail-hero">' +
         '<div>' +
-          '<p class="eyebrow">' + esc(f.region) + ' · ' + esc(f.operator) + ' · ' + esc(f.org) + '</p>' +
+          '<p class="eyebrow">' + esc(typeLabel(f)) + ' · ' + esc(f.region) + ' · ' + esc(f.operator) + '</p>' +
           '<h2 id="detail-title">' + esc(f.name) + '</h2>' +
-          '<p class="addr">' + esc(f.address) + ' · ' + esc(f.phone) + '</p>' +
+          '<p class="addr">' + esc(f.address || '주소 미확보') + (f.phone ? ' · ' + esc(f.phone) : '') + '</p>' +
           '<div class="tags" style="margin-top:8px">' +
             '<span class="tag env">' + esc(f.elevation.range) + '</span>' +
             '<span class="tag env">' + esc(f.terrain) + ' 지형</span>' +
             '<span class="tag env">' + esc(f.access) + '</span>' +
-            '<span class="tag stand">' + esc(f.forestType) + '</span>' +
+            (f.forestType && f.forestType !== '미상' ? '<span class="tag stand">' + esc(f.forestType) + '</span>' : '') +
+            (f.profileLevel === 'type' ? '<span class="ev-badge ev-typed">유형 기본값</span>' : '') +
             (f.barrierFree ? '<span class="tag env">무장애 데크로드</span>' : '') +
           '</div>' +
         '</div>' +
@@ -777,23 +803,28 @@
       '<div class="detail-facts">' +
         '<dl class="fact"><dt>운영 주체</dt><dd>' + esc(f.operator) + ' · ' + esc(f.org) + '</dd></dl>' +
         '<dl class="fact"><dt>면적</dt><dd>' + esc(f.area) + '</dd></dl>' +
-        '<dl class="fact"><dt>표고 / 지형</dt><dd>' + f.elevation.base + 'm · ' + esc(f.terrain) + '</dd></dl>' +
-        '<dl class="fact"><dt>접근성</dt><dd>' + esc(f.access) + ' · ' + esc(state.region) + '에서 ' + r.region.hours + '시간</dd></dl>' +
+        '<dl class="fact"><dt>표고 / 지형</dt><dd>' + (f.elevation.base == null ? '표고 미확보' : f.elevation.base + 'm') + ' · ' + esc(f.terrain) + '</dd></dl>' +
+        '<dl class="fact"><dt>접근성</dt><dd>' + esc(f.access) + ' · ' + esc(state.region) + '에서 ' + r.region.hours + '시간(권역 대표값)</dd></dl>' +
         '<dl class="fact"><dt>운영 시기</dt><dd>' + esc(f.seasons) + '</dd></dl>' +
         '<dl class="fact"><dt>실내 시설</dt><dd>' + esc(f.indoorFacilities) + '</dd></dl>' +
         '<dl class="fact"><dt>무장애 여부</dt><dd>' + (f.barrierFree ? '있음 · ' + esc(f.barrierNote) : '미확인') + '</dd></dl>' +
-        '<dl class="fact"><dt>근거 수준</dt><dd>' + EVIDENCE_LEVELS[f.evidence].label + (f.facilityId ? ' · 시설ID ' + f.facilityId : '') + '</dd></dl>' +
+        '<dl class="fact"><dt>근거 수준</dt><dd>' + EVIDENCE_LEVELS[f.evidence].label + (f.facilityId ? ' · 시설ID ' + f.facilityId : '') +
+          (f.profileLevel === 'type' && f.evidence !== 'typed' ? ' · ' + EVIDENCE_LEVELS.typed.label : '') + '</dd></dl>' +
+        (f.treeCover != null ? '<dl class="fact"><dt>수관 피복률</dt><dd>반경 1 km ' + f.treeCover + '% (ESA WorldCover 2021)</dd></dl>' : '') +
       '</div>' +
       (f.mapNote ? '<p class="ev-note">시설 대응 메모: ' + esc(f.mapNote) + '</p>' : '') +
-      '<p class="ev-note">' + EVIDENCE_LEVELS[f.evidence].desc + ' 지형·접근성·무장애·실내 시설은 기관 공개자료 기준이며, 지형 구분은 착수 후 수치표고모형 경사로 다시 산출합니다.</p>' +
+      '<p class="ev-note">' + (f.profileLevel === 'type'
+        ? EVIDENCE_LEVELS.typed.desc
+        : EVIDENCE_LEVELS[f.evidence].desc + ' 지형·접근성·무장애·실내 시설은 기관 공개자료 기준이며, 지형 구분은 착수 후 수치표고모형 경사로 다시 산출합니다.') + '</p>' +
       '<p style="font-size:12.6px;color:var(--ink-soft);line-height:1.75">' + esc(f.feature) + '</p>' +
 
       '<section class="detail-section">' +
-        '<h3>임상도 상세 <span class="num">주임상 ' + esc(f.forestType) + ' · ' + esc(f.ageClass) + ' · 울폐도 ' + esc(f.canopy) + '</span></h3>' +
+        '<h3>임상도 상세 <span class="num">주임상 ' + esc(f.forestType || '미상') + (f.ageClass ? ' · ' + esc(f.ageClass) : '') + ' · 울폐도 ' + esc(f.canopy || '미상') + '</span></h3>' +
         '<div class="detail-two"><div><div class="species">' + speciesHTML + '</div></div>' +
         '<div><p style="font-size:11.6px;color:var(--muted);margin-bottom:6px">기대 치유 인자</p>' +
-        '<div class="chip-row">' + f.factors.map(function (x) { return '<span class="tag env">' + esc(x) + '</span>'; }).join('') + '</div>' +
-        '<p class="ev-note"><b>피톤치드 근거 수준</b> ' + PHYTONCIDE_EVIDENCE[f.phyto] + ' ' + PHYTONCIDE_EVIDENCE.common + ' 음이온 측정자료는 확인하지 못했습니다.</p>' +
+        '<div class="chip-row">' + (f.factors || []).map(function (x) { return '<span class="tag env">' + esc(x) + '</span>'; }).join('') + '</div>' +
+        (f.profileLevel === 'type' ? '<p class="ev-note">기대 치유 인자는 시설 유형의 일반값입니다.</p>' : '') +
+        '<p class="ev-note"><b>피톤치드 근거 수준</b> ' + (PHYTONCIDE_EVIDENCE[f.phyto] || '') + ' ' + PHYTONCIDE_EVIDENCE.common + ' 음이온 측정자료는 확인하지 못했습니다.</p>' +
         '<p style="font-size:11.6px;color:var(--muted);margin:12px 0 6px">지형 · 접근</p>' +
         '<p style="font-size:12px;color:var(--ink-soft);line-height:1.65">' + esc(f.terrainNote) + '<br />' + (f.barrierFree ? '무장애: ' + esc(f.barrierNote) : '무장애 데크로드 미확인') + '</p></div></div>' +
       '</section>' +
@@ -807,15 +838,18 @@
         rs.map(function (t) { return '<li style="font-size:12.2px;color:var(--ink-soft);line-height:1.65;padding-left:16px;position:relative">' + t + '</li>'; }).join('') +
       '</ul></section>' +
 
+      ((f.source && f.source.length) ? '<section class="detail-section"><h3>자료 출처</h3><ul class="source-list">' +
+        f.source.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' : '') +
+
       '<section class="detail-section"><h3>기상 조건별 유의사항</h3>' +
         '<div class="weather-notes">' + weatherNotesHTML(f) + '</div>' +
         '<ul class="caution-list" style="margin-top:12px">' + f.cautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '</section>' +
 
       '<div class="detail-actions">' +
-        '<button class="mini-btn primary" data-mapfocus="' + f.id + '">지도에서 위치 보기</button>' +
-        '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener">네이버 지도 길찾기</a>' +
-        '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener">숲나들e 예약</a>' +
+        (f.lat != null ? '<button class="mini-btn primary" data-mapfocus="' + f.id + '">지도에서 위치 보기</button>' : '') +
+        '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener">' + (f.lat == null ? '네이버 지도 검색' : '네이버 지도 길찾기') + '</a>' +
+        (isForestType(f) ? '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener">숲나들e 예약</a>' : '') +
         (f.homepage ? '<a class="mini-btn" href="' + f.homepage + '" target="_blank" rel="noopener">기관 홈페이지</a>' : '') +
         '<button class="mini-btn" data-close>닫기</button>' +
       '</div>';
@@ -896,10 +930,19 @@
   function bindEvents() {
     document.addEventListener('click', function (e) {
       if (!e.target || !e.target.closest) return;
-      var t = e.target.closest('[data-region],[data-purpose],[data-walk],[data-hours],[data-pm],[data-scenario],[data-detail],[data-focus],[data-goto],[data-close],[data-weights],[data-view],[data-mapfocus],[data-weather-open]');
+      var t = e.target.closest('[data-type],[data-region],[data-purpose],[data-walk],[data-hours],[data-pm],[data-scenario],[data-detail],[data-focus],[data-goto],[data-close],[data-weights],[data-view],[data-mapfocus],[data-weather-open]');
       if (!t) return;
 
-      if (t.dataset.region) { state.region = t.dataset.region; update(); }
+      if (t.dataset.type) {
+        if (t.disabled) return;
+        if (t.dataset.type === 'all') state.types = [];
+        else {
+          var i = state.types.indexOf(t.dataset.type);
+          if (i >= 0) state.types.splice(i, 1); else state.types.push(t.dataset.type);
+        }
+        update();
+      }
+      else if (t.dataset.region) { state.region = t.dataset.region; update(); }
       else if (t.dataset.purpose) { state.purpose = t.dataset.purpose; update(); }
       else if (t.dataset.walk) { state.walk = t.dataset.walk; update(); }
       else if (t.dataset.hours) { state.maxHours = t.dataset.hours === 'all' ? null : Number(t.dataset.hours); update(); }
@@ -954,6 +997,8 @@
 
     /* 조건 바 상단 날씨 아이콘: 미세먼지 미니 토글 (위임 클릭은 공통 처리기가 맡는다) */
 
+    if (el('#curated-only')) el('#curated-only').addEventListener('change', function (e) { state.curatedOnly = e.target.checked; update(); });
+
     el('#temp').addEventListener('input', function (e) { state.env.temp = Number(e.target.value); state.scenario = null; scheduleUpdate(); });
     el('#humidity').addEventListener('input', function (e) { state.env.humidity = Number(e.target.value); state.scenario = null; scheduleUpdate(); });
     el('#rain').addEventListener('change', function (e) {
@@ -1005,6 +1050,8 @@
       state.purpose = 'stress';
       state.walk = 'normal';
       state.maxHours = null;
+      state.types = [];
+      state.curatedOnly = false;
       state.weights = { weather: 32, region: 18, stand: 22, purpose: 28 };
       state.weightsTouched = false;
       applyScenario(state.live ? 'live' : 'comfort');
@@ -1046,15 +1093,33 @@
     }).join('');
   }
 
+  function renderTypeLegend() {
+    var box = el('#type-legend');
+    if (!box) return;
+    var counts = P.countByType(ALL);
+    box.innerHTML = P.TYPE_KEYS.filter(function (k) { return counts[k]; }).map(function (k) {
+      return '<span class="lg-item"><i class="type-dot" style="background:' + TYPE_COLOR[k] + '"></i>' + esc(P.TYPES[k].short) + '</span>';
+    }).join('');
+  }
+  function renderCounts() {
+    var n = ALL.length, c = ALL.filter(function (f) { return f.profileLevel !== 'type'; }).length;
+    if (el('#hero-count')) el('#hero-count').textContent = n + '곳';
+    if (el('#hero-total')) el('#hero-total').textContent = n;
+    if (el('#hero-curated')) el('#hero-curated').textContent = c;
+  }
+
   function init() {
+    ALL = P.buildAll(FORESTS, typeof EXTRA_FACILITIES !== 'undefined' ? EXTRA_FACILITIES : []);
     model = D.createModel({
-      forests: FORESTS,
+      forests: ALL,
       travelHours: TRAVEL_HOURS,
       purposes: PURPOSES,
       lapseRate: LAPSE_RATE
     });
 
     renderControls();
+    renderTypeLegend();
+    renderCounts();
     renderDemoParams();
     renderPending();
     compute();
