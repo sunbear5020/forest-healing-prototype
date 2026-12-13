@@ -1,12 +1,12 @@
 {
   "name": "soopgyeol",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "숲결(Soopgyeol) 산림치유 맞춤 추천 — 웹(GitHub Pages)·앱(Capacitor)·API(컨테이너) 공용 엔진",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server/server.mjs",
-    "test": "node tests/engine.test.mjs && node tests/api.test.mjs && node tests/demo-model.test.mjs && node tests/page.test.mjs",
+    "test": "node tests/engine.test.mjs && node tests/api.test.mjs && node tests/demo-model.test.mjs && node tests/facility-profile.test.mjs && node tests/page.test.mjs",
     "test:engine": "node tests/engine.test.mjs",
     "test:demo": "node tests/demo-model.test.mjs",
     "test:page": "node tests/page.test.mjs",

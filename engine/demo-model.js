@@ -13,7 +13,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '0.2.0-demo';
+  var VERSION = '0.3.0-demo';
 
   /* ───────── 축 정의와 기본 가중치 ───────── */
   var AXES = [
@@ -186,8 +186,11 @@
     var purposes = cfg.purposes || {};
     var lapseRate = cfg.lapseRate == null ? 0.65 : cfg.lapseRate;
 
+    /* 표고 미확보 시설(v0.9 확대분 일부)은 보정 없이 입력 기온을 그대로 쓴다 */
     function effectiveTemp(f, env) {
-      return env.temp - (f.elevation.base / 100) * lapseRate;
+      var base = f.elevation && f.elevation.base;
+      if (base == null || !isFinite(base)) return env.temp;
+      return env.temp - (base / 100) * lapseRate;
     }
 
     /* 1-1 기상적합도 */
@@ -243,11 +246,14 @@
       var terrain = TERRAIN_FIT[state.walk] ? TERRAIN_FIT[state.walk][f.terrain] : null;
       if (terrain == null) terrain = 80;
       if (state.walk === 'barrier' && f.barrierFree) terrain += 6;
-      if (state.walk === 'barrier' && !f.barrierFree) terrain -= 10;
+      if (state.walk === 'barrier' && f.barrierFree === false) terrain -= 10;   // null(미확보)은 감점하지 않음
       terrain = clamp(terrain, 5, 100);
 
       var elev;
-      if (state.walk === 'barrier') {
+      var eb = f.elevation && f.elevation.base;
+      if (eb == null || !isFinite(eb)) {
+        elev = 80;   // 표고 미확보: 중립값(시연값)
+      } else if (state.walk === 'barrier') {
         elev = 100 - Math.max(0, f.elevation.base - 250) / 5;
         if (f.elevation.base > 700) elev -= 12;
       } else if (state.walk === 'trek') {
@@ -280,12 +286,13 @@
       factorBonus = Math.min(12, factorBonus * 0.35);
       s += factorBonus;
 
-      if (/VI|90년|60년|70년/.test(f.ageClass)) s += 4;
-      else if (/V/.test(f.ageClass)) s += 2;
-      else if (/III/.test(f.ageClass)) s -= 3;
+      var age = f.ageClass || '';
+      if (/VI|90년|60년|70년/.test(age)) s += 4;
+      else if (/V/.test(age)) s += 2;
+      else if (/III/.test(age)) s -= 3;
 
       if (f.canopy === '상') s += 2;
-      if (state.env.temp >= 27 && f.factors.indexOf('차광') >= 0) s += 3;
+      if (state.env.temp >= 27 && (f.factors || []).indexOf('차광') >= 0) s += 3;
 
       return { score: clamp(s, 25, 97), aff: aff, factorBonus: factorBonus };
     }
@@ -326,11 +333,26 @@
         : { key: 'g2', mark: '○', label: '조건에 맞음' };
     }
 
-    /* 순위(1~n)와 등급을 함께 매긴다. ◎ 안에서는 순서 차이를 구분하지 않는다. */
+    /* 시설 유형 필터: state.types(배열)가 있으면 그 유형만 평가한다. 없으면 전체. */
+    function inScope(f, state) {
+      if (state && state.curatedOnly && f.profileLevel === 'type') return false;
+      var types = state && state.types;
+      if (!types || !types.length) return true;
+      return types.indexOf(f.type) >= 0;
+    }
+
+    /* 순위(1~n)와 등급을 함께 매긴다. ◎ 안에서는 순서 차이를 구분하지 않는다.
+       동점이면 상세 프로필 시설 → 수관 피복률이 높은 시설 순으로 놓는다(표시 순서일 뿐 점수는 같음). */
+    function byScore(a, b) {
+      if (b.total !== a.total) return b.total - a.total;
+      var ca = a.forest.profileLevel === 'type' ? 0 : 1, cb = b.forest.profileLevel === 'type' ? 0 : 1;
+      if (cb !== ca) return cb - ca;
+      return (b.forest.treeCover || 0) - (a.forest.treeCover || 0);
+    }
     function rank(state, opts) {
       opts = opts || {};
       var limit = opts.maxHours == null ? null : opts.maxHours;
-      var scored = forests.map(function (f) { return evaluate(f, state); });
+      var scored = forests.filter(function (f) { return inScope(f, state); }).map(function (f) { return evaluate(f, state); });
       var eligible = [], excluded = [];
       scored.forEach(function (r) {
         if (limit != null && r.region.hours > limit + 1e-9) {
@@ -338,7 +360,7 @@
           excluded.push(r);
         } else eligible.push(r);
       });
-      eligible.sort(function (a, b) { return b.total - a.total; });
+      eligible.sort(byScore);
       var best = eligible.length ? eligible[0].total : 0;
       eligible.forEach(function (r, i) {
         r.order = i + 1;
@@ -346,7 +368,7 @@
         r.graded = true;
         r.contested = r.grade.key === 'g1';
       });
-      excluded.sort(function (a, b) { return b.total - a.total; });
+      excluded.sort(byScore);
       return {
         all: scored,
         ranked: eligible,
@@ -429,17 +451,18 @@
     var purposeLabel = (helpers.purposes && helpers.purposes[state.purpose] ? helpers.purposes[state.purpose].label : '선택한 목적');
     var walkLabel = helpers.walkLabel || '보행 조건';
     var DEMO = helpers.demoTag || '<span class="demo-tag">시연값</span>';
+    var canopyTxt = f.canopy || '미상';
 
     if (dTemp >= 1.2) {
       var ctxText;
       if (env.temp >= 27) ctxText = '고온 시나리오에서도 열쾌적성이 <b>' + round(result.weather.comfort) + '점</b>으로 유지됩니다.';
       else if (eff <= 10) ctxText = '한기가 느껴질 수 있어 방한 준비가 필요합니다.';
       else if (eff < 18) ctxText = '표고 덕에 도심보다 서늘하지만 걷기에 무리가 가지 않는 기온입니다.';
-      else if (eff <= 23) ctxText = '표고 덕에 걸을 때 땀이 덜 나는 온도이며, 수관울폐도 <b>' + f.canopy + '</b>가 한낮 햇볕을 가려 줍니다.';
-      else ctxText = '표고 덕에 한낮 더위가 덜하며, 수관울폐도 <b>' + f.canopy + '</b>가 그늘을 만들어 줍니다.';
+      else if (eff <= 23) ctxText = '표고 덕에 걸을 때 땀이 덜 나는 온도이며, 수관울폐도 <b>' + canopyTxt + '</b>가 한낮 햇볕을 가려 줍니다.';
+      else ctxText = '표고 덕에 한낮 더위가 덜하며, 수관울폐도 <b>' + canopyTxt + '</b>가 그늘을 만들어 줍니다.';
       out.push('<b>' + f.elevation.range + '</b>의 ' + f.short + ' 자락이라 숲 체감기온이 <b>' + eff.toFixed(1) + '℃</b>로, 입력한 ' + env.temp + '℃보다 <b>' + dTemp.toFixed(1) + '℃</b> 낮습니다. ' + ctxText);
     } else if (env.temp >= 27) {
-      out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '% 조건에서 표고 보정 체감기온 <b>' + eff.toFixed(1) + '℃</b>, 수관울폐도 <b>' + f.canopy + '</b>로 한낮 직사광선을 가려 열쾌적성 <b>' + round(result.weather.comfort) + '점</b>입니다.');
+      out.push('기온 ' + env.temp + '℃·습도 ' + env.humidity + '% 조건에서 표고 보정 체감기온 <b>' + eff.toFixed(1) + '℃</b>, 수관울폐도 <b>' + canopyTxt + '</b>로 한낮 직사광선을 가려 열쾌적성 <b>' + round(result.weather.comfort) + '점</b>입니다.');
     } else {
       var dev = eff > 23 ? (eff - 23) : (18 - eff);
       var bandText;
@@ -457,11 +480,16 @@
       out.push('PM2.5 <b>좋음</b>·강수 없음 조건이라 실외 숲길을 온전히 활용할 수 있습니다.');
     }
 
-    var top3 = f.species.slice(0, 3).map(function (s) { return s.name + ' ' + s.pct + '%'; }).join(' · ');
-    var mainFactors = f.factors.slice(0, 3).join('·');
-    out.push('주임상 <b>' + f.forestType + '</b>(' + top3 + ') ' + f.ageClass + ', 수관울폐도 <b>' + f.canopy + '</b> — 수종에서 기대되는 ' + mainFactors + ' 인자를 ' + purposeLabel + ' 목적에 대응시켜 임상도 매칭 <b>' + round(result.stand.score) + '점</b>입니다(인자 가점은 ' + DEMO + ').');
+    var mainFactors = (f.factors || []).slice(0, 3).join('·');
+    if (f.species && f.species.length) {
+      var top3 = f.species.slice(0, 3).map(function (s) { return s.name + ' ' + s.pct + '%'; }).join(' · ');
+      out.push('주임상 <b>' + f.forestType + '</b>(' + top3 + ') ' + f.ageClass + ', 수관울폐도 <b>' + f.canopy + '</b> — 수종에서 기대되는 ' + mainFactors + ' 인자를 ' + purposeLabel + ' 목적에 대응시켜 임상도 매칭 <b>' + round(result.stand.score) + '점</b>입니다(인자 가점은 ' + DEMO + ').');
+    } else {
+      out.push('수종·임상 자료는 아직 정리하지 않았습니다' + (f.treeCover != null ? '. 반경 1 km 수관 피복 <b>' + f.treeCover + '%</b>(ESA WorldCover 2021)' : '') +
+        '이며, 시설 유형 기본 인자(' + mainFactors + ')로 임상도 매칭 <b>' + round(result.stand.score) + '점</b>을 계산했습니다(' + DEMO + ').');
+    }
 
-    out.push(state.region + ' 출발 편도 약 <b>' + result.region.hours + '시간</b>, 지형 <b>' + f.terrain + '</b>·' + walkLabel + ' 조건 적합도 ' + round(result.region.terrain) + '점' + (f.barrierFree ? ', <b>무장애 데크로드</b>(' + f.barrierNote + ') 보유' : '') + '.');
+    out.push(state.region + ' 출발 편도 약 <b>' + result.region.hours + '시간</b>(권역 대표값), 지형 <b>' + f.terrain + '</b>·' + walkLabel + ' 조건 적합도 ' + round(result.region.terrain) + '점' + (f.barrierFree ? ', <b>무장애 데크로드</b>(' + f.barrierNote + ') 보유' : '') + '.');
 
     if (prog && prog.switched && prog.items[0]) {
       var first = prog.items[0];
