@@ -54,17 +54,10 @@ t('좌표는 둘 다 있거나 둘 다 비어 있고, 있으면 국내 범위 �
   }
 });
 
-t('호텔은 4성 이상이고 자연환경 기준(수관 피복률 하한)을 통과한 곳만 들어간다', () => {
-  const min = 77.6;
-  for (const r of EXTRA.filter((x) => x.type === 'hotel')) {
-    assert.ok(/^[45]성/.test(String(r.grade || '')), r.id + ' 등급 ' + r.grade);
-    assert.ok(r.treeCover != null && r.treeCover >= min, r.id + ' 수관 피복 ' + r.treeCover);
-  }
-  for (const r of EXTRA.filter((x) => x.type === 'resort')) {
-    assert.ok(r.treeCover != null && r.treeCover >= min, r.id + ' 수관 피복 ' + r.treeCover);
-    assert.ok(r.source.length >= 2, r.id + ' 리조트는 치유 콘셉트 근거가 따로 있어야 한다');
-  }
-  assert.match(sb.EXTRA_META.stays_criteria.hotel_grade, /4성/);
+t('추천 대상은 국공립(국립·공립)만이고 호텔·리조트는 없다', () => {
+  for (const f of ALL) assert.ok(f.operator === '국립' || f.operator === '공립', f.id + ' 운영 주체 ' + f.operator);
+  assert.deepEqual(P.TYPE_KEYS, ['healing_center', 'healing_forest', 'forest_center', 'recreation_forest']);
+  assert.match(sb.EXTRA_META.scope, /국공립/);
 });
 
 t('buildAll: 상세 프로필 12곳은 그대로, 나머지는 유형 기본값으로 표시된다', () => {
@@ -81,7 +74,7 @@ t('buildAll: 상세 프로필 12곳은 그대로, 나머지는 유형 기본값�
 
 t('유형 기본 목적 점수는 상세 프로필 시설의 중앙값을 넘지 않는다', () => {
   const base = P.curatedBase(sb.FORESTS);
-  for (const f of ALL.filter((x) => x.profileLevel === 'type' && x.type !== 'hotel' && x.type !== 'resort')) {
+  for (const f of ALL.filter((x) => x.profileLevel === 'type')) {
     for (const k of Object.keys(base)) assert.ok(f.purpose[k] <= base[k], f.id + ' ' + k);
   }
 });

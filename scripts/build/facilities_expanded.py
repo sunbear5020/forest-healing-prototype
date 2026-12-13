@@ -8,9 +8,9 @@
 · 수관 피복률(반경 1 km): ESA WorldCover 10m 2021 v200(CC BY 4.0) — data/forests_nearby.json·facility_env.json
 · 한국산림복지진흥원 소속 산림복지시설: 숲나들e 시설 페이지(sooperang.go.kr, hmpgId별) 주소, 2026-12-13 확인
 · 진흥원 시설 6곳(F05~F08·F11·F14) 좌표·표고·경사: 연구설계/시설좌표_검수본.csv·수치지형도 5 m DEM — data/facility_env.json
-· 호텔·리조트: data/stays.json(문화체육관광부 전국호텔현황 등에서 build_stays로 만든다. 비어 있으면 0곳)
 
 원칙
+· 국공립만 넣는다(2026-12-13 연구책임자 결정). 사립 휴양림·치유의숲과 호텔·리조트는 넣지 않는다.
 · 확인한 값만 넣는다. 좌표·표고·임상을 모르면 null로 두고 화면에 '미확보'로 표시한다.
 · 시설 프로필(목적 점수·실내 대체 역량·일반 활동)은 engine/facility-profile.js의 유형 기본값(시연값)으로 채운다.
 · 임상도(facility_env.stands)는 기존 결정대로 점수에 쓰지 않는다.
@@ -24,8 +24,6 @@ J = lambda p: json.load(open(os.path.join(root, p), encoding='utf-8'))
 nearby = J('data/forests_nearby.json')
 fenv = J('data/facility_env.json')['facilities']
 sites = {s['name']: s['id'] for s in J('data/sites.json')['sites']}
-stays_path = os.path.join(root, 'data/stays.json')
-stays = json.load(open(stays_path, encoding='utf-8')) if os.path.exists(stays_path) else {'stays': []}
 
 SIDO = [  # (주소 첫 낱말 접두, 짧은 이름, 권역)
     ('서울', '서울', '수도권'), ('경기', '경기', '수도권'), ('인천', '인천', '수도권'),
@@ -128,10 +126,9 @@ for f in nearby['forests']:
                 'treeCover': f.get('tree_pct_1km'), 'phone': f.get('phone'), 'stay': bool(f.get('stay')),
                 'areaM2': f.get('area_m2'), 'source': [SRC_RF, SRC_TREE]})
 
-# ④ 호텔(4성급 이상)·리조트 — data/stays.json에서 기준을 통과한 곳만
-for s in stays.get('stays', []):
-    if not s.get('included'): continue
-    out.append(dict(s, type=s['type']))
+# ④ 국공립으로 한정 — 사립은 뺀다
+private = [r for r in out if r['operator'] not in ('국립', '공립')]
+out = [r for r in out if r['operator'] in ('국립', '공립')]
 
 for r in out:
     if r.get('address'):
@@ -144,16 +141,19 @@ assert len(ids) == len(set(ids)), '중복 id'
 meta = {
     'built': '2026-12-13',
     'counts': {t: sum(1 for r in out if r['type'] == t) for t in
-               ['healing_center', 'healing_forest', 'forest_center', 'recreation_forest', 'hotel', 'resort']},
+               ['healing_center', 'healing_forest', 'forest_center', 'recreation_forest']},
+    'scope': '국공립(국립·공립)만',
     'excluded': [
+        {'name': '사립 시설 %d곳(자연휴양림 %d·치유의숲 %d)' % (len(private), sum(1 for r in private if r['type'] == 'recreation_forest'), sum(1 for r in private if r['type'] == 'healing_forest')),
+         'reason': '추천 대상을 국공립으로 한정(2026-12-13 연구책임자 결정)'},
+        {'name': '호텔·리조트', 'reason': '추천 대상을 국공립으로 한정하면서 제외(2026-12-13 연구책임자 결정)'},
         {'name': '국립다도해산림치유원(고흥)', 'reason': '2026-01 기준 예비타당성조사 추진 단계로 미개원(파이낸셜뉴스 2026-01-04)'},
         {'name': '국립횡성숲체원', 'reason': 'data.js의 청태산 치유의 숲과 같은 시설로 본 기존 대응(F03)을 유지'},
         {'name': '산림청 치유의숲 목록과 data.js가 겹치는 12곳', 'reason': '상세 프로필이 있는 data.js 항목만 남김'},
-        {'name': '2023-09 이후 새로 연 공립·사립 치유의숲', 'reason': '공식 최신 목록을 확보하지 못해 넣지 않음(확인 후 추가)'}],
-    'stays_criteria': stays.get('_meta', {}).get('criteria'),
+        {'name': '2023-09 이후 새로 연 공립 치유의숲', 'reason': '공식 최신 목록을 확보하지 못해 넣지 않음(확인 후 추가)'}],
 }
 js = ('/* 자동 생성: scripts/build/facilities_expanded.py — 직접 고치지 말고 스크립트를 다시 돌린다.\n'
-      '   추천 대상 확대(v0.9). 프로필은 engine/facility-profile.js가 유형 기본값(시연값)으로 채운다. */\n'
+      '   추천 대상 확대(v0.9, 국공립 한정 v0.9.1). 프로필은 engine/facility-profile.js가 유형 기본값(시연값)으로 채운다. */\n'
       'const EXTRA_META = ' + json.dumps(meta, ensure_ascii=False) + ';\n'
       'const EXTRA_FACILITIES = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 open(os.path.join(root, 'data-expanded.js'), 'w', encoding='utf-8').write(js)

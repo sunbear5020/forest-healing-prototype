@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>숲결 (Soopgyeol) — 산림치유 맞춤 추천 | 경상국립대 인간환경연구실</title>
-<meta name="description" content="숲결(Soopgyeol) — 기상환경·지역환경·임상도·치유목적으로 산림치유원·치유의숲·숲체원·자연휴양림 238곳(호텔·리조트는 자료 확보 후 추가)과 프로그램을 추천하는 대국민 서비스 프로토타입. 기상·대기 시나리오와 연구자 모드(가중치 민감도)를 바로 체험할 수 있습니다." />
+<meta name="description" content="숲결(Soopgyeol) — 기상환경·지역환경·임상도·치유목적으로 산림치유원·치유의숲·숲체원·국공립 자연휴양림 218곳과 프로그램을 추천하는 대국민 서비스 프로토타입. 기상·대기 시나리오와 연구자 모드(가중치 민감도)를 바로 체험할 수 있습니다." />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#1D4F6B" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="style.css?v=0.9.0" />
+<link rel="stylesheet" href="style.css?v=0.9.1" />
 </head>
 <body>
 
@@ -59,13 +59,13 @@
     <p class="eyebrow">경상국립대학교 산림환경자원학과 · 인간환경연구실(FEI · HEL) 프로토타입</p>
     <h1>오늘의 숲을,<br /><span>당신의 몸과 마음에 맞게.</span></h1>
     <p class="lede">
-      기상·대기 · 지역환경 · 임상도 · 치유목적 네 축으로 산림치유원·치유의숲·숲체원·자연휴양림 <strong id="hero-count">238곳</strong>을 평가해
+      기상·대기 · 지역환경 · 임상도 · 치유목적 네 축으로 산림치유원·치유의숲·숲체원·자연휴양림 <strong id="hero-count">218곳</strong>을 평가해
       지금 조건에 맞는 숲과 <strong>산림치유 프로그램</strong>을 제안합니다.
       서비스 1차 범위는 <strong>효과측정 자료가 있는 16개 기관</strong>이며, 이 화면의 점수는 연구 결과가 나오기 전의 <strong>시연값</strong>입니다.
     </p>
     <ul class="hero-meta">
       <li><b>16</b><span>1차 범위 기관</span></li>
-      <li><b id="hero-total">238</b><span>평가 시설</span></li>
+      <li><b id="hero-total">218</b><span>평가 시설</span></li>
       <li><b id="hero-curated">12</b><span>상세 프로필 시설</span></li>
       <li><b>37</b><span>등록 프로그램</span></li>
       <li><b>0</b><span>수집하는 개인정보</span></li>
@@ -481,7 +481,7 @@
       <h3>이 프로토타입이 하는 일</h3>
       <ul class="about-list">
         <li><b>조건 입력</b> 출발 권역, 치유 목적, 보행·체력 선호, 허용 이동 시간, 기상·대기 조건</li>
-        <li><b>시설 평가</b> 산림치유원·치유의숲·숲체원·자연휴양림 238곳(상세 프로필 12곳 + 공공데이터 기반 226곳)을 4축 시연값으로 점수화해 상위 5곳 제시. 호텔(4성급 이상)·치유형 리조트는 기준을 정했고 자료 확보 후 추가</li>
+        <li><b>시설 평가</b> 산림치유원·치유의숲·숲체원·자연휴양림 중 국공립 218곳(상세 프로필 12곳 + 공공데이터 기반 206곳)을 4축 시연값으로 점수화해 상위 5곳 제시</li>
         <li><b>근거 표시</b> 축별 기여도(W·R·S·P)를 누적 막대로 분해하고, 시설별 근거 수준과 목적별 근거 유형을 함께 표시</li>
         <li><b>시나리오 체험</b> 오늘 기준(쾌적·실시간)·미세먼지 나쁨·폭염·우천 프리셋으로 순위 변동과 실내 전환을 즉시 확인</li>
         <li><b>연구자 모드</b> 가중치를 정규화 비율로 바꿔 가며 민감도(기본 가중치 대비 바뀐 순위)를 시험</li>
@@ -510,11 +510,11 @@
 <!-- 카카오 지도 SDK: JavaScript 키는 브라우저에 노출되는 공개용 키다(도메인 등록으로 보호).
      키를 바꾸면 index.html·region.html 두 곳을 함께 고친다. -->
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=05b17b270089fefba912f67c3a536c62&libraries=services&autoload=false"></script>
-<script src="data.js?v=0.9.0"></script>
-<script src="data-expanded.js?v=0.9.0"></script>
-<script src="engine/facility-profile.js?v=0.9.0"></script>
-<script src="engine/demo-model.js?v=0.9.0"></script>
-<script src="app.js?v=0.9.0"></script>
+<script src="data.js?v=0.9.1"></script>
+<script src="data-expanded.js?v=0.9.1"></script>
+<script src="engine/facility-profile.js?v=0.9.1"></script>
+<script src="engine/demo-model.js?v=0.9.1"></script>
+<script src="app.js?v=0.9.1"></script>
 <script src="engine/soopgyeol-engine.js"></script>
 <script src="engine/context.js"></script>
 <script src="config.js"></script>

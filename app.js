@@ -130,9 +130,9 @@
     box.innerHTML = '<button class="chip" role="checkbox" data-type="all">전체 <small>' + ALL.length + '</small></button>' +
       P.TYPE_KEYS.map(function (k) {
         var n = counts[k] || 0;
-        return '<button class="chip" role="checkbox" data-type="' + k + '"' + (n ? '' : ' disabled title="자료 확보 전: 공식 등급·자연환경 기준을 통과한 시설을 아직 넣지 않았습니다."') + '>' +
+        return '<button class="chip" role="checkbox" data-type="' + k + '"' + (n ? '' : ' disabled title="해당 유형 시설이 없습니다."') + '>' +
           '<i class="type-dot" style="background:' + TYPE_COLOR[k] + '"></i>' + esc(P.TYPES[k].label) +
-          ' <small>' + (n ? n : '자료 확보 전') + '</small></button>';
+          ' <small>' + n + '</small></button>';
       }).join('');
   }
 
@@ -341,13 +341,11 @@
       '<div class="tc-actions">' +
         '<button class="mini-btn" data-focus="' + f.id + '">지도에서 보기</button>' +
         '<button class="mini-btn primary" data-detail="' + f.id + '">상세 보기</button>' +
-        (isForestType(f) ? '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener" title="숲나들e(숲e랑)에서 시설명으로 예약·시설 안내 확인">숲나들e 예약</a>' : '') +
+        '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener" title="숲나들e(숲e랑)에서 시설명으로 예약·시설 안내 확인">숲나들e 예약</a>' +
         '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener" title="네이버 지도 길찾기">' + (f.lat == null ? '네이버 지도 검색' : '네이버 길찾기') + '</a>' +
       '</div>' +
     '</article>';
   }
-
-  function isForestType(f) { return f.type !== 'hotel' && f.type !== 'resort'; }
 
   function renderResults() {
     var top = state.rank.top;
@@ -404,7 +402,7 @@
       var n = counts[k] || 0;
       var curated = ALL.filter(function (f) { return f.type === k && f.profileLevel !== 'type'; }).length;
       return '<li><b><i class="type-dot" style="background:' + TYPE_COLOR[k] + '"></i>' + esc(P.TYPES[k].label) + ' ' + n + '곳</b>' +
-        '<span class="paddr">' + (n ? '상세 프로필 ' + curated + '곳 · 유형 기본값 ' + (n - curated) + '곳' : '자료 확보 전') + '</span>' +
+        '<span class="paddr">' + '상세 프로필 ' + curated + '곳 · 유형 기본값 ' + (n - curated) + '곳' + '</span>' +
         '</li>';
     }).join('');
     var noCoord = ALL.filter(function (f) { return !f.mappable && f.lat == null; });
@@ -415,11 +413,7 @@
     (meta.excluded || []).forEach(function (x) {
       html += '<li class="unknown"><b>제외: ' + esc(x.name) + '</b><span class="paddr">' + esc(x.reason) + '</span></li>';
     });
-    var sc = meta.stays_criteria;
-    if (sc) {
-      html += '<li class="unknown"><b>호텔·리조트 포함 기준</b><span class="paddr">호텔: ' + esc(sc.hotel_grade) + '</span>' +
-        '<span class="paddr">리조트: ' + esc(sc.resort) + '</span><span class="paddr">자연환경: ' + esc(sc.nature) + '</span></li>';
-    }
+    if (meta.scope) html = '<li><b>추천 범위</b><span class="paddr">' + esc(meta.scope) + '</span></li>' + html;
     box.innerHTML = html;
   }
 
@@ -849,7 +843,7 @@
       '<div class="detail-actions">' +
         (f.lat != null ? '<button class="mini-btn primary" data-mapfocus="' + f.id + '">지도에서 위치 보기</button>' : '') +
         '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener">' + (f.lat == null ? '네이버 지도 검색' : '네이버 지도 길찾기') + '</a>' +
-        (isForestType(f) ? '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener">숲나들e 예약</a>' : '') +
+        '<a class="mini-btn" href="' + SOOPERANG + '" target="_blank" rel="noopener">숲나들e 예약</a>' +
         (f.homepage ? '<a class="mini-btn" href="' + f.homepage + '" target="_blank" rel="noopener">기관 홈페이지</a>' : '') +
         '<button class="mini-btn" data-close>닫기</button>' +
       '</div>';
