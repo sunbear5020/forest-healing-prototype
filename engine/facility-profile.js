@@ -68,28 +68,6 @@
         { name: '숲길 자율 산책', setting: '실외', difficulty: '낮음', minutes: 60, tags: ['stress', 'family', 'vitality', 'respiratory'], indoorAlt: '숙소 휴식(숙박 시설이 있을 때)' }
       ],
       stayActivity: { name: '숲속 숙박 휴식', setting: '실내', difficulty: '낮음', minutes: 720, tags: ['sleep', 'family'] }
-    },
-    hotel: {
-      key: 'hotel', label: '호텔(4성급 이상)', short: '호텔', order: 5, color: '#8A5AA8', group: 'stay',
-      shelter: 98, access: '근교형',
-      purpose: { stress: 80, sleep: 84, respiratory: 72, family: 82, vitality: 76 },
-      factors: ['경관'],
-      indoor: '객실·부대시설(시설별 확인)',
-      activities: [
-        { name: '주변 숲길 산책', setting: '실외', difficulty: '낮음', minutes: 60, tags: ['stress', 'vitality', 'family'], indoorAlt: '객실·실내 휴식' },
-        { name: '객실·실내 휴식', setting: '실내', difficulty: '낮음', minutes: 120, tags: ['sleep', 'stress'] }
-      ]
-    },
-    resort: {
-      key: 'resort', label: '치유형 리조트', short: '리조트', order: 6, color: '#B0567A', group: 'stay',
-      shelter: 94, access: '원거리형',
-      purpose: { stress: 82, sleep: 84, respiratory: 74, family: 86, vitality: 80 },
-      factors: ['경관'],
-      indoor: '숙박·웰니스 시설(시설별 확인)',
-      activities: [
-        { name: '주변 숲길 산책', setting: '실외', difficulty: '낮음', minutes: 60, tags: ['stress', 'vitality', 'family'], indoorAlt: '실내 웰니스 시설(운영 여부 확인)' },
-        { name: '웰니스 프로그램(시설 확인)', setting: '실내', difficulty: '낮음', minutes: 90, tags: ['sleep', 'stress'] }
-      ]
     }
   };
   var TYPE_KEYS = Object.keys(TYPES).sort(function (a, b) { return TYPES[a].order - TYPES[b].order; });

@@ -1,6 +1,6 @@
 {
   "name": "soopgyeol",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "숲결(Soopgyeol) 산림치유 맞춤 추천 — 웹(GitHub Pages)·앱(Capacitor)·API(컨테이너) 공용 엔진",
   "engines": { "node": ">=20" },
