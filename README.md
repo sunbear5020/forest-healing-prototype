@@ -19,6 +19,21 @@
 - 예보·미세먼지 자동 갱신: 저장소 Secrets에 `DATA_GO_KR_KEY`를 등록하면 `.github/workflows/env-daily.yml`이 하루 2회 `data/env_today.json`을 갱신합니다.
 - 시험: `node tests/engine.test.mjs` (4축 화면용 `tests/demo-model.test.mjs`·`tests/page.test.mjs`는 v0.8.0에 추가)
 
+## 앙상블 확률 예보 v0.9.2 (2026-12-17)
+
+W(기상적합도)를 **단일 예보가 아니라 멤버 시나리오 분포**로 계산합니다. Open-Meteo Ensemble API의 **ECMWF IFS ENS 0.25°(51멤버, 7일)**를 받아, 시설 좌표가 속한 격자 칸마다 10~16시 KST 값으로 멤버별 W를 계산하고 시설·날짜별 확률을 냅니다.
+
+- 카드 한 줄: `적합 94% · 기온 2.7~3.6℃ · 강수 0%` + 7일 적합 확률 미니 막대
+- 상세 모달: 7일 표(기온 P10~P90 · W P10~P90 · 적합 · 쾌적 · 강수 · 강풍)
+- 연구자 모드: 모델·멤버·격자·TOP5의 W 분포
+- 적합 = 비(10~16시 1mm 이상)·강풍(8m/s 이상)·PM2.5 나쁨·폭염(30℃ 이상)·한파(−5℃ 이하)가 모두 없는 멤버 비율. 쾌적 = 그중 체감기온 15~24℃.
+- 계산은 `engine/ensemble.js` 하나뿐이고, 생성 스크립트(`scripts/fetch_env_ensemble.mjs`)도 같은 함수를 씁니다. 결과는 `data/env_today.json`의 `ensemble` 항목에 들어갑니다(별도 파일이 아님 — 아래 참고).
+- 생성: `node scripts/fetch_env_ensemble.mjs --cache .cache/ens --max-batches 4 --merge data/env_today.json` (분당 600 가중치 한도 때문에 4~5회로 나눠 받습니다). 실패하면 이전 값을 유지하고 화면은 단일 예보로 폴백합니다.
+- 시험: `node tests/ensemble.test.mjs` (`npm test`에 포함)
+- 계획·한계·다운스케일링 R&D: [`docs/astra-weather-downscaling-architecture.md`](docs/astra-weather-downscaling-architecture.md)
+
+> 별도 `env_ensemble.json` 대신 `env_today.json`에 넣은 이유: 저장소 GitHub App에 workflows 권한이 없어 `.github/workflows/env-daily.yml`을 고칠 수 없고(2026-12-17 푸시 거부 확인), 기존 워크플로는 `data/env_today.json`만 커밋하기 때문입니다. 권한이 생기면 분리하는 편이 좋습니다.
+
 ## 추천 대상 확대 v0.9.0 → 국공립 한정 v0.9.1 (2026-12-13)
 
 4축 화면의 추천 대상을 치유의 숲 12곳에서 **국공립 산림복지시설 218곳**으로 넓혔습니다. v0.9.1에서 추천 대상을 국공립으로 한정해 사립 20곳(자연휴양림 18·치유의숲 2)을 빼고, 호텔·리조트 유형과 `build_stays.py`·`data/stays.json`을 없앴습니다(2026-12-13 연구책임자 결정).

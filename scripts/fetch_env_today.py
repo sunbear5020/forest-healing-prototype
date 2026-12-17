@@ -2,10 +2,13 @@
 · 기상청 단기예보(VilageFcstInfoService_2.0/getVilageFcst): 시설 좌표 격자(5 km)의 10~16시 값
 · 에어코리아 시도별 실시간(ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty): 시설이 있는 시도 측정소 PM2.5 중앙값
   ※ 측정소 위치 API(MsrstnInfoInqireSvc)가 미승인이라 '시설 인근 측정소'가 아니라 '시도 중앙값'이다.
+· 앙상블 확률 예보(scripts/fetch_env_ensemble.mjs): Open-Meteo ECMWF IFS ENS 0.25° 51멤버로
+  시설·날짜별 W 분포와 적합·쾌적·강수·강풍 확률을 만들어 같은 JSON의 'ensemble'에 넣는다.
+  (워크플로가 env_today.json만 커밋하므로 별도 파일 대신 이 JSON에 합친다. 실패하면 이전 값을 유지한다.)
 환경변수 DATA_GO_KR_KEY 필요. GitHub Actions(.github/workflows/env-daily.yml)가 매일 실행해 커밋한다.
 API 키는 저장소 Secrets에만 두고, 브라우저에는 결과 JSON만 공개한다.
 """
-import os, json, math, time, statistics, urllib.request, urllib.parse, datetime as dt, sys
+import os, json, math, time, statistics, subprocess, shutil, urllib.request, urllib.parse, datetime as dt, sys
 
 KEY = os.environ['DATA_GO_KR_KEY']
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -43,6 +46,47 @@ def sido_of(addr):
     for k, v in SIDO:
         if addr.startswith(k): return v
     return None
+
+def attach_ensemble(out):
+    """앙상블 확률 예보를 같은 JSON에 합친다(engine/ensemble.js 계산을 node로 실행).
+    node가 없거나 실패하면 이전 스냅샷의 ensemble을 그대로 둔다 — 화면은 단일 예보로 폴백한다."""
+    path = os.path.join(ROOT, 'data/env_today.json')
+    prev = None
+    try:
+        prev = json.load(open(path)).get('ensemble')
+    except Exception:
+        prev = None
+    node = shutil.which('node')
+    if not node:
+        print('ensemble: node 없음 — 건너뜀')
+        if prev: out['ensemble'] = prev
+        return
+
+    tmp = os.path.join(ROOT, 'data', '.env_ensemble.tmp.json')
+    cmd = [node, os.path.join(ROOT, 'scripts/fetch_env_ensemble.mjs'), '--out', tmp, '--quiet', '--max-batches', '0']
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=900)
+        if r.stdout.strip(): print(r.stdout.strip()[-800:])
+        if r.returncode != 0:
+            print('ensemble: 실패(rc=%d) %s' % (r.returncode, (r.stderr or '').strip()[-400:]))
+        if r.returncode == 0 and os.path.exists(tmp):
+            ens = json.load(open(tmp))
+            if ens.get('facilities'):
+                out['ensemble'] = ens
+                print('ensemble: 시설 %d곳 · %s %s멤버' % (len(ens['facilities']), ens['_meta'].get('model'), ens['_meta'].get('members')))
+            else:
+                print('ensemble: 결과 비어 있음 — 이전 값 유지')
+                if prev: out['ensemble'] = prev
+        elif prev:
+            out['ensemble'] = prev
+            print('ensemble: 이전 값 유지(%s)' % (prev.get('_meta', {}) or {}).get('generated_at'))
+    except Exception as e:
+        print('ensemble: 오류', str(e)[:200])
+        if prev: out['ensemble'] = prev
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
 
 def main():
     sites = json.load(open(os.path.join(ROOT, 'data/sites.json')))['sites']
@@ -101,6 +145,7 @@ def main():
         sd = sido_of(s['address'])
         out['sites'][s['id']] = {'grid': [nx, ny], 'days': dl, 'pm25': pm.get(sd), 'sido': sd,
                                  'error': None if isinstance(items, list) else items}
+    attach_ensemble(out)
     json.dump(out, open(os.path.join(ROOT, 'data/env_today.json'), 'w'), ensure_ascii=False, indent=1)
     ok = sum(1 for v in out['sites'].values() if v['days'])
     print(f'sites with forecast: {ok}/{len(sites)}; pm sido: {pm}')

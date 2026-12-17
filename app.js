@@ -7,6 +7,7 @@
   'use strict';
 
   var D = window.SoopDemo;
+  var ENS = window.SoopEnsemble;
   var TOP_N = 5;
   var DEMO = '<span class="demo-tag" title="문헌·모형 근거 전의 시연값">시연값</span>';
 
@@ -20,6 +21,7 @@
     weights: { weather: 32, region: 18, stand: 22, purpose: 28 },
     weightsTouched: false,
     live: null,               // env_today 스냅샷에서 만든 전국 대표값
+    ensemble: null,           // env_today.ensemble(앙상블 확률 예보) 색인
     rank: null,
     results: [],
     selectedId: null,
@@ -285,6 +287,88 @@
     return '<span class="p-badge ' + (map[setting] || '') + '">' + setting + '</span>';
   }
 
+  /* ───────── 앙상블 확률 예보 (env_today.ensemble) ─────────
+     단일 예보 대신 멤버 분포로 낸 확률·구간. 산출·문구 규칙은 engine/ensemble.js 한 곳에 있다. */
+  function ensDayOf(f) {
+    if (!ENS || !state.ensemble) return null;
+    return ENS.dayFor(state.ensemble, f.id, ENS.todayKST()) || ENS.dayFor(state.ensemble, f.id, null);
+  }
+
+  function ensCardHTML(f) {
+    if (!ENS || !state.ensemble) return '';
+    var day = ensDayOf(f);
+    var c = ENS.cardText(day);
+    if (!c) return '';
+    var meta = state.ensemble.meta || {};
+    var week = ENS.weekFor(state.ensemble, f.id);
+    var title = ENS.metaLine(meta) + ' · ' + ENS.mmdd(day.d) + ' 10~16시 기준 · 적합 ' + c.suit + '%' +
+      ' · 강수 ' + c.rain + '% · 강풍 ' + (c.wind == null ? '—' : c.wind + '%') +
+      ' · W ' + (c.w ? ENS.bandText(c.w, '', 0) + (c.w[0] === c.w[2] ? '' : '(중앙 ' + c.w[1] + ')') : '—') +
+      ' — 앙상블 멤버 중 조건을 만족한 비율입니다.';
+    return '<div class="tc-ens" title="' + esc(title) + '">' +
+      '<span class="ens-badge">앙상블</span>' +
+      '<span class="ens-now"><b>적합 ' + c.suit + '%</b> · 기온 ' + ENS.rangeText(c.t) + ' · 강수 ' + c.rain + '%</span>' +
+      ENS.sparklineHTML(week) +
+      '</div>';
+  }
+
+  function ensSectionHTML(f) {
+    if (!ENS || !state.ensemble) return '';
+    var week = ENS.weekTable(state.ensemble, f.id);
+    if (!week.length) return '';
+    var meta = state.ensemble.meta || {};
+    var today = ENS.todayKST();
+    var rows = week.map(function (d, i) {
+      var isToday = d.date === today;
+      return '<tr' + (isToday ? ' class="now"' : '') + '>' +
+        '<td>' + esc(ENS.mmdd(d.date)) + (isToday ? ' <small>오늘</small>' : '') + '</td>' +
+        '<td>' + (d.t ? ENS.bandText(d.t, '℃', 1) + (d.t[0] === d.t[2] ? '' : ' <small>중앙 ' + d.t[1] + '℃</small>') : '—') + '</td>' +
+        '<td>' + (d.w ? ENS.bandText(d.w, '', 0) + (d.w[0] === d.w[2] ? '' : ' <small>중앙 ' + d.w[1] + '</small>') : '—') + '</td>' +
+        '<td class="num">' + (d.suit == null ? '—' : d.suit + '%') + '</td>' +
+        '<td class="num">' + (d.comfort == null ? '—' : d.comfort + '%') + '</td>' +
+        '<td class="num">' + (d.rain == null ? '—' : d.rain + '%') + '</td>' +
+        '<td class="num">' + (d.wind == null ? '—' : d.wind + '%') + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<section class="detail-section ens-section">' +
+      '<h3>앙상블 확률 예보 <span class="num">' + esc(ENS.metaLine(meta)) + '</span></h3>' +
+      '<div class="table-scroll"><table class="ens-table">' +
+        '<thead><tr><th>날짜</th><th>기온 P10~P90</th><th>W P10~P90</th><th>적합</th><th>쾌적</th><th>강수</th><th>강풍</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table></div>' +
+      '<p class="ens-note"><b>읽는 법</b> ' + (meta.members || 51) + '개 앙상블 멤버 중 조건을 만족한 비율이 적합·쾌적·강수·강풍 확률입니다. ' +
+        '적합은 비(10~16시 1mm 이상)·강풍(8m/s 이상)·PM2.5 나쁨·폭염(30℃ 이상)·한파(-5℃ 이하)가 모두 없는 멤버, ' +
+        '쾌적은 그중 표고 보정 체감기온이 15~24℃인 멤버입니다. W는 카드와 같은 4축 엔진의 기상적합도(0~100)이고, 기온 구간은 멤버 분포의 P10~P90입니다.</p>' +
+      '<p class="ens-note">자료: ' + esc(meta.source || 'Open-Meteo Ensemble API') + ' · 0.25°(약 28 km) 격자 · ' +
+        (meta.generated_at ? esc(String(meta.generated_at).slice(0, 16).replace('T', ' ')) + ' KST 생성' : '') +
+        '. 앙상블은 미래 날씨의 불확실성 범위를 보여 주는 참고값이며, 시설의 치유 효과를 예측하는 값이 아닙니다.</p>' +
+    '</section>';
+  }
+
+  function renderEnsResearch() {
+    var box = el('#ens-research');
+    if (!box) return;
+    if (!ENS || !state.ensemble) {
+      box.innerHTML = '<p class="ens-note">앙상블 확률 예보를 아직 읽지 못했습니다(env_today.json 의 ensemble 항목이 없거나 읽기 실패). 이때 화면은 단일 예보로만 계산합니다.</p>';
+      return;
+    }
+    var meta = state.ensemble.meta || {};
+    var top = state.rank.top.slice(0, TOP_N);
+    var rows = top.map(function (r) {
+      var d = ENS.dayFor(state.ensemble, r.forest.id, ENS.todayKST()) || ENS.dayFor(state.ensemble, r.forest.id, null);
+      if (!d) return '<li><b>' + r.order + '. ' + esc(r.forest.short) + '</b> · 앙상블 격자 없음</li>';
+      return '<li><b>' + r.order + '. ' + esc(r.forest.short) + '</b> · W <b>' + ENS.bandText(d.w, '', 0) + '</b>' +
+        (d.w && d.w[0] !== d.w[2] ? ' (중앙 ' + d.w[1] + ')' : '') +
+        ' · 적합 <b>' + d.suit + '%</b> · 쾌적 ' + d.comfort + '% · 강수 ' + d.rain + '% · 강풍 ' + d.wind + '%</li>';
+    }).join('');
+    box.innerHTML = '<p class="ens-cap">앙상블 확률 예보 <small>' + esc(ENS.metaLine(meta)) + '</small></p>' +
+      '<p class="ens-note">단일 예보 대신 ' + (meta.members || 51) + '개 멤버 시나리오로 W(기상적합도)의 분포와 방문 조건 확률을 냅니다. ' +
+      '격자 ' + (meta.ok_cells || '—') + '/' + (meta.cells || '—') + '칸 · 시설 ' + (meta.facilities || '—') + '곳 · ' + esc(meta.source || '') + '</p>' +
+      '<ul class="ens-list">' + rows + '</ul>' +
+      '<p class="ens-note">적합 = 비·강풍·PM2.5 나쁨·폭염·한파가 없는 멤버 비율, 쾌적 = 그중 체감기온 15~24℃인 비율. 창은 ' + esc(meta.window || '10~16시') + '. ' +
+      '산출 코드는 engine/ensemble.js, 계획은 docs/astra-weather-downscaling-architecture.md에 있습니다.</p>';
+  }
+
   function cardHTML(r) {
     var f = r.forest;
     var prog = model.pickPrograms(f, state);
@@ -333,6 +417,7 @@
         '<div class="tc-score"><b>' + round(r.total) + '</b><span>종합 적합도</span></div>' +
       '</div>' +
       '<div class="tc-flags">' + flags + '</div>' +
+      ensCardHTML(f) +
       stackHTML(r) +
       '<div class="tc-progs"><span class="progs-cap">추천 프로그램</span>' + progs + '</div>' +
       '<p class="tc-reason">' + rs[0] + '</p>' +
@@ -840,6 +925,8 @@
         '<ul class="caution-list" style="margin-top:12px">' + f.cautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '</section>' +
 
+      ensSectionHTML(f) +
+
       '<div class="detail-actions">' +
         (f.lat != null ? '<button class="mini-btn primary" data-mapfocus="' + f.id + '">지도에서 위치 보기</button>' : '') +
         '<a class="mini-btn" href="' + naverRoute(f) + '" target="_blank" rel="noopener">' + (f.lat == null ? '네이버 지도 검색' : '네이버 지도 길찾기') + '</a>' +
@@ -887,6 +974,7 @@
     renderResults();
     renderMap();
     updateWeightsUI();
+    renderEnsResearch();
   }
 
   /* 시나리오 적용 */
@@ -1071,6 +1159,7 @@
       .then(function (json) {
         var live = D.envFromToday(json);
         if (live) state.live = live;
+        if (ENS && json && json.ensemble) state.ensemble = ENS.index(json.ensemble);
         return live;
       })
       .catch(function (e) {
@@ -1125,6 +1214,7 @@
     loadLiveEnv().then(function () {
       renderPresets();
       renderRefBadge();
+      update();
     });
   }
 

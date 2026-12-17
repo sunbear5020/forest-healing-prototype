@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="style.css?v=0.9.1" />
+<link rel="stylesheet" href="style.css?v=0.9.2" />
 </head>
 <body>
 
@@ -47,6 +47,7 @@
       <li>산림청 <b>임상도 1:5,000</b></li>
       <li>기상청 <b>단기예보</b></li>
       <li>에어코리아 <b>PM2.5</b></li>
+      <li>ECMWF <b>앙상블 0.25°</b></li>
     </ul>
     <span class="ref-badge" id="ref-badge" title="지금 화면의 기상·대기 값이 어디서 왔는지">
       <i class="ref-dot" aria-hidden="true"></i><span id="ref-badge-text">기준 확인 중…</span>
@@ -200,6 +201,7 @@
           <p class="wt-note">막대 값은 <b>정규화 비율</b>(합계 100%)로 표시합니다. 실제 가중치는 합으로 나눈 비율이라, 한 축을 올리면 다른 축 비중이 함께 줄어듭니다. 모든 계수는 <span class="demo-tag">시연값</span>입니다.</p>
           <div class="wt-sens" id="wt-sensitivity" aria-live="polite"></div>
         </div>
+        <div class="ens-research" id="ens-research"></div>
       </div>
     </section>
   </section>
@@ -287,6 +289,7 @@
       <li>산림청 숲나들e · 한국산림복지진흥원</li>
       <li>산림청 임상도(1:5,000)</li>
       <li>기상청 단기예보 · 에어코리아 PM2.5</li>
+      <li>Open-Meteo 경유 ECMWF IFS 앙상블(0.25°)</li>
     </ul>
   </div>
   <div class="wrap">
@@ -344,6 +347,7 @@
             <li>습도 55% 기준 이탈 보정, 78% 이상 다습 가중 감점 <span class="demo-tag">시연값</span></li>
             <li>PM2.5 좋음/보통/나쁨 → 100/72/28, 나쁨에는 실내 프로그램 보유·수관울폐도로 완충 <span class="demo-tag">시연값</span></li>
             <li>강수 시 해당 숲의 <em>실내 대체 역량</em>(치유센터·숙박·움막)으로 강수 점수 산정</li>
+            <li><b>앙상블 확률</b>: ECMWF IFS ENS 0.25°(51멤버)를 같은 W 식에 넣어 시설·날짜별 적합·쾌적·강수·강풍 확률과 W 분포(P10~P90)를 계산 — 단일 예보 대신 시나리오 분포로 표시 <span class="demo-tag">시연값</span></li>
           </ul>
         </article>
 
@@ -514,7 +518,8 @@
 <script src="data-expanded.js?v=0.9.1"></script>
 <script src="engine/facility-profile.js?v=0.9.1"></script>
 <script src="engine/demo-model.js?v=0.9.1"></script>
-<script src="app.js?v=0.9.1"></script>
+<script src="engine/ensemble.js?v=0.9.2"></script>
+<script src="app.js?v=0.9.2"></script>
 <script src="engine/soopgyeol-engine.js"></script>
 <script src="engine/context.js"></script>
 <script src="config.js"></script>
