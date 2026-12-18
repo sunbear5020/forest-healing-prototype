@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T15:16+09:00",
+ "generated_at": "2026-12-18T15:25+09:00",
  "forecast_base": "20261218 1100 KST",
  "sources": {
   "forecast": "기상청 단기예보 조회서비스(공공데이터포털 15084084), 격자 5 km, 10~16시",
@@ -52,7 +52,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "경북",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F03": {
    "grid": [
@@ -100,7 +103,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "강원",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F04": {
    "grid": [
@@ -148,7 +154,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "경북",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F05": {
    "grid": [
@@ -192,11 +201,14 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F06": {
    "grid": [
@@ -244,7 +256,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "경북",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F07": {
    "grid": [
@@ -288,11 +303,14 @@
    ],
    "pm25": {
     "pm25_median": 22.0,
-    "n_station": 14,
+    "n_station": 15,
     "time": "2026-12-18 15:00"
    },
    "sido": "대전",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F08": {
    "grid": [
@@ -336,11 +354,14 @@
    ],
    "pm25": {
     "pm25_median": 15.0,
-    "n_station": 111,
+    "n_station": 112,
     "time": "2026-12-18 15:00"
    },
    "sido": "경기",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F09": {
    "grid": [
@@ -388,7 +409,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "강원",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F10": {
    "grid": [
@@ -436,7 +460,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "울산",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F11": {
    "grid": [
@@ -484,7 +511,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "경북",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F12": {
    "grid": [
@@ -529,10 +559,15 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F13": {
    "grid": [
@@ -577,10 +612,15 @@
    "pm25": {
     "pm25_median": 20.0,
     "n_station": 49,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "F14": {
    "grid": [
@@ -624,11 +664,14 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "saneum": {
    "grid": [
@@ -672,11 +715,14 @@
    ],
    "pm25": {
     "pm25_median": 15.0,
-    "n_station": 111,
+    "n_station": 112,
     "time": "2026-12-18 15:00"
    },
    "sido": "경기",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "jangseong": {
    "grid": [
@@ -720,11 +766,14 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "seogwipo": {
    "grid": [
@@ -769,10 +818,15 @@
    "pm25": {
     "pm25_median": 26.0,
     "n_station": 13,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "제주",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hwasun": {
    "grid": [
@@ -816,11 +870,14 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "namhae": {
    "grid": [
@@ -868,7 +925,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "경남",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_01": {
    "grid": [
@@ -916,7 +976,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "부산",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_02": {
    "grid": [
@@ -964,7 +1027,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "대구",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_03": {
    "grid": [
@@ -1008,11 +1074,14 @@
    ],
    "pm25": {
     "pm25_median": 22.0,
-    "n_station": 14,
+    "n_station": 15,
     "time": "2026-12-18 15:00"
    },
    "sido": "대전",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_04": {
    "grid": [
@@ -1056,11 +1125,14 @@
    ],
    "pm25": {
     "pm25_median": 15.0,
-    "n_station": 111,
+    "n_station": 112,
     "time": "2026-12-18 15:00"
    },
    "sido": "경기",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_05": {
    "grid": [
@@ -1104,11 +1176,14 @@
    ],
    "pm25": {
     "pm25_median": 15.0,
-    "n_station": 111,
+    "n_station": 112,
     "time": "2026-12-18 15:00"
    },
    "sido": "경기",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_06": {
    "grid": [
@@ -1152,11 +1227,14 @@
    ],
    "pm25": {
     "pm25_median": 15.0,
-    "n_station": 111,
+    "n_station": 112,
     "time": "2026-12-18 15:00"
    },
    "sido": "경기",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_07": {
    "grid": [
@@ -1204,7 +1282,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "강원",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_08": {
    "grid": [
@@ -1252,7 +1333,10 @@
     "time": "2026-12-18 15:00"
    },
    "sido": "강원",
-   "error": null
+   "error": null,
+   "stale": true,
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_09": {
    "grid": [
@@ -1302,8 +1386,8 @@
    "sido": "강원",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
-   "stale_reason": "time budget 180s exhausted"
+   "stale_since": "2026-12-18T15:16+09:00",
+   "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_10": {
    "grid": [
@@ -1353,7 +1437,7 @@
    "sido": "강원",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_11": {
@@ -1399,12 +1483,14 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_12": {
@@ -1450,12 +1536,14 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_13": {
@@ -1501,12 +1589,14 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_14": {
@@ -1552,12 +1642,14 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_15": {
@@ -1603,12 +1695,14 @@
    "pm25": {
     "pm25_median": 23.0,
     "n_station": 33,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_16": {
@@ -1654,12 +1748,14 @@
    "pm25": {
     "pm25_median": 20.0,
     "n_station": 49,
-    "time": "2026-12-18 15:00"
+    "time": "2026-12-18 15:00",
+    "stale": true,
+    "stale_since": "2026-12-18T15:16+09:00"
    },
    "sido": "충남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_17": {
@@ -1704,13 +1800,13 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_18": {
@@ -1755,13 +1851,13 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_19": {
@@ -1806,13 +1902,13 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_20": {
@@ -1857,13 +1953,13 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_21": {
@@ -1908,13 +2004,13 @@
    ],
    "pm25": {
     "pm25_median": 27.0,
-    "n_station": 46,
+    "n_station": 50,
     "time": "2026-12-18 15:00"
    },
    "sido": "전남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_22": {
@@ -1965,7 +2061,7 @@
    "sido": "경북",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_23": {
@@ -2016,7 +2112,7 @@
    "sido": "경남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_24": {
@@ -2067,7 +2163,7 @@
    "sido": "경남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_25": {
@@ -2118,7 +2214,7 @@
    "sido": "경남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   },
   "hf_26": {
@@ -2169,13 +2265,13 @@
    "sido": "경남",
    "error": null,
    "stale": true,
-   "stale_since": "2026-12-18T08:52+09:00",
+   "stale_since": "2026-12-18T15:16+09:00",
    "stale_reason": "circuit open — data.go.kr 호출 실패가 이어져 건너뜀"
   }
  },
  "ensemble": {
   "_meta": {
-   "generated_at": "2026-12-18T15:24",
+   "generated_at": "2026-12-18T15:31",
    "model": "ecmwf_ifs025",
    "model_label": "ECMWF IFS ENS 0.25°",
    "members": 51,
@@ -2190,7 +2286,7 @@
     "w": "W 표시점수(0~100)의 멤버 분포 P10·P50·P90"
    },
    "lapse": 0.65,
-   "pm_note": "PM2.5는 앙상블 대상이 아니라 같은 스냅샷의 시설별 측정값 중앙값 등급을 모든 멤버에 고정했다 (PM2.5 27㎍/㎥, normal)",
+   "pm_note": "PM2.5는 앙상블 대상이 아니라 같은 스냅샷의 시설별 측정값 중앙값 등급을 모든 멤버에 고정했다 (PM2.5 25.5㎍/㎥, normal)",
    "cells": 108,
    "ok_cells": 108,
    "failed_cells": [],
@@ -30574,31 +30670,32 @@
   }
  },
  "public_api": {
-  "status": "ok",
-  "checked_at": "2026-12-18T15:16:56+09:00",
+  "status": "partial",
+  "checked_at": "2026-12-18T15:25:56+09:00",
   "timeout_s": 8.0,
   "tries": 2,
-  "budget_s": 180.0,
+  "budget_s": 420.0,
   "breaker_after": 3,
   "circuit_open": true,
   "forecast": {
-   "fresh_sites": 26,
-   "carried_over_sites": 18,
+   "fresh_sites": 0,
+   "carried_over_sites": 44,
    "failed_sites": 0
   },
   "pm25": {
-   "ok_sido": 12,
-   "failed_sido": 0,
+   "ok_sido": 9,
+   "failed_sido": 3,
    "sido_total": 12
   },
   "ensemble": "fresh",
   "calls": {
-   "ok": 38,
-   "failed": 1,
-   "skipped": 17
+   "ok": 9,
+   "failed": 3,
+   "skipped": 44
   },
   "warnings": [
-   "기상청 단기예보 일부 실패: 신규 26곳, 이전 값 유지 18곳, 실패 0곳."
+   "기상청 단기예보 신규 갱신 0/44 — 이전 스냅샷 예보를 유지했습니다(이전 값 없는 시설 0곳).",
+   "에어코리아 PM2.5 실패 3/12개 시도 — 이전 값으로 대체했습니다."
   ]
  }
 }
