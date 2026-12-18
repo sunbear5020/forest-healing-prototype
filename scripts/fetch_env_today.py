@@ -8,7 +8,7 @@
 
 장애 대응(2026-12-18)
 · data.go.kr 호출은 한 번에 ENV_API_TIMEOUT(기본 8초) × ENV_API_TRIES(기본 2회)까지만 시도하고,
-  전체 호출 합계가 ENV_API_BUDGET(기본 180초)을 넘거나 연속 ENV_API_BREAKER(기본 3건) 실패하면
+  전체 호출 합계가 ENV_API_BUDGET(기본 420초)을 넘거나 연속 ENV_API_BREAKER(기본 3건) 실패하면
   회로를 열어 남은 호출을 즉시 건너뛴다. 예전에는 시도 12 + 격자 44곳을 각각 30초×4회씩
   재시도해 야간 장애 때 2시간 30분을 매달렸다(2026-12-18 00:21 KST 실행 50087120846).
 · 공공 API가 시간 초과·실패해도 앙상블(Open-Meteo)은 따로 받아 저장한다. 실패한 시설은
@@ -29,7 +29,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 # 공공데이터포털(data.go.kr) 호출 제한 — 야간 장애 때도 몇 분 안에 끝나도록 묶는다.
 DEFAULT_TIMEOUT = 8.0     # 한 번의 소켓 연결·읽기 제한(초)
 DEFAULT_TRIES = 2         # 한 호출의 시도 횟수
-DEFAULT_BUDGET = 180.0    # 공공 API 호출 전체에 쓸 수 있는 시간(초)
+DEFAULT_BUDGET = 420.0    # 공공 API 호출 전체에 쓸 수 있는 시간(초). 정상 응답도 호출당 3~5초 걸려 56회면 4분 안팎이다
 DEFAULT_BREAKER = 3       # 연속 실패가 이만큼 쌓이면 남은 호출을 건너뛴다
 DEFAULT_BACKOFF = 1.5     # 재시도 전 대기(초) × 시도 번호
 
@@ -388,7 +388,7 @@ def main():
 
     if skipped_no_key:
         public_status = 'skipped'
-    elif fresh_sites > 0 and pm_failed == 0:
+    elif fresh_sites == len(sites) and pm_failed == 0:
         public_status = 'ok'
     elif fresh_sites > 0 or fresh_pm > 0:
         public_status = 'partial'

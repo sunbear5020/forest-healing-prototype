@@ -348,6 +348,24 @@ class MainFallbackTests(unittest.TestCase):
         self.assertEqual(live['generatedAt'], snap['generated_at'])
         self.assertEqual(live['forecastBase'], PREV['forecast_base'])
 
+    def test_partial_forecast_failure_marks_status_partial_not_ok(self):
+        root = self._root()
+        kma_calls = []
+        def opener(url, timeout=None):
+            if 'getVilageFcst' in url:
+                kma_calls.append(url)
+                if len(kma_calls) > 1:
+                    raise TimeoutError('timed out')   # 두 번째 격자부터 실패
+            return kma_urlopener(url, timeout)
+        out = self._run_main(root, opener, ensemble_run_ok)
+        snap = _read_json(os.path.join(root, 'data', 'env_today.json'))
+        self.assertEqual(snap['sites']['T01']['error'], None)
+        self.assertNotIn('stale', snap['sites']['T01'])
+        self.assertTrue(snap['sites']['T02'].get('stale'))
+        self.assertEqual(snap['public_api']['status'], 'partial')
+        self.assertEqual(snap['public_api']['forecast'], {'fresh_sites': 1, 'carried_over_sites': 1, 'failed_sites': 0})
+        self.assertIn('sites with forecast: 2/2 (fresh 1, carried over 1)', out)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

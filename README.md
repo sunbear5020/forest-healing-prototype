@@ -17,7 +17,7 @@
 구조·자료 출처·제한은 [`docs/ALGORITHM.md`](docs/ALGORITHM.md)에 있습니다. 아래의 4축 가중합 화면은 시연 화면으로 함께 운영합니다(v0.8.0에서 조건·시나리오 바 + 좌 TOP5 카드 + 우 지도 2단으로 개편).
 
 - 예보·미세먼지 자동 갱신: 저장소 Secrets에 `DATA_GO_KR_KEY`를 등록하면 `.github/workflows/env-daily.yml`이 하루 2회 `data/env_today.json`을 갱신합니다.
-- 야간 장애 방어(2026-12-18): data.go.kr 호출은 한 번 8초 × 2회, 전체 180초 예산 안에서만 시도하고 연속 3건 실패하면 남은 호출을 건너뜁니다. 공공 API가 전부 시간 초과여도 앙상블은 따로 받아 저장하며, 실패한 시설은 이전 스냅샷 예보·PM 값을 `stale: true`로 물려받습니다(`public_api` 항목에 상태·경고 기록). 앙상블이 갱신되고 JSON이 유효하면 종료 코드 0, 모두 실패할 때만 1입니다. 시험: `python3 tests/test_fetch_env_today.py` (`npm test`에 포함)
+- 야간 장애 방어(2026-12-18): data.go.kr 호출은 한 번 8초 × 2회, 전체 420초 예산 안에서만 시도하고 연속 3건 실패하면 남은 호출을 건너뜁니다. 공공 API가 전부 시간 초과여도 앙상블은 따로 받아 저장하며, 실패한 시설은 이전 스냅샷 예보·PM 값을 `stale: true`로 물려받습니다(`public_api` 항목에 상태·경고 기록). 앙상블이 갱신되고 JSON이 유효하면 종료 코드 0, 모두 실패할 때만 1입니다. 시험: `python3 tests/test_fetch_env_today.py` (`npm test`에 포함)
 - 시험: `node tests/engine.test.mjs` (4축 화면용 `tests/demo-model.test.mjs`·`tests/page.test.mjs`는 v0.8.0에 추가)
 
 ## 앙상블 확률 예보 v0.9.2 (2026-12-17)
