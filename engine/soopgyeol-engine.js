@@ -290,7 +290,8 @@
                tmeanNote: day.tmx != null && day.tmn != null ? '(최고+최저)/2, 평년값은 24시간 평균이라 0.3~1 ℃ 높게 나올 수 있음' : '당일 최저기온 예보가 없어 평균기온·편차를 계산하지 않음',
                reh: day.reh, rain: (day.pop_max || 0) >= PARAMS.rainPop.value || (day.rain_hours || 0) >= 2,
                wind: day.wsd_max || 0, pop: day.pop_max,
-               // PM2.5는 수집 시각의 1시간 값이므로 같은 날짜에만 씀(다른 날은 예보 없음, 검토 E3-03)
+               // PM2.5는 수집 시각의 1시간 값이므로 같은 날짜에만 씀(다른 날은 예보 없음, 검토 E3-03).
+               // 시도별 부분 갱신·이전 값 승계(stale)로 시설마다 수집 날짜가 다를 수 있어 시설별 pm25.time 날짜를 방문일과 직접 비교한다.
                pm25: et.pm25 && String(et.pm25.time || '').slice(0, 10) === date ? et.pm25.pm25_median : null,
                pm25Basis: et.pm25 && String(et.pm25.time || '').slice(0, 10) === date ? '시도 측정소 중앙값(' + et.pm25.time + ' 1시간 값, 일평균 기준과 비교하는 근사)' : '방문일 PM2.5 예보 없음', clim: clim };
     }

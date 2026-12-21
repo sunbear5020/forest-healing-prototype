@@ -225,11 +225,62 @@ t('E3-14·E4-11: 월은 날짜 문자열에서 읽고, maxHours 0·seed 0을 그
   assert.equal(r.config.seed, 0);
 });
 t('E3-03: PM2.5 1시간 값은 수집 날짜에만 씀', () => {
-  const sid = Object.keys(ctx.envToday.sites)[0], et = ctx.envToday.sites[sid];
-  const d0 = String(et.pm25 && et.pm25.time || '').slice(0, 10), other = et.days.map((d) => d.date).find((d) => d !== d0);
-  if (!other) return;
-  const r = E.recommend({ ...base, date: other, maxHours: 99, topN: 99 }, ctx);
-  r.recommendations.concat(r.excluded || []).forEach((e) => { if (e.env) assert.equal(e.env.pm25, null); });
+  // env_today.json은 시도별 부분 갱신·이전 값 승계(stale)로 시설마다 PM2.5 수집 날짜가 다를 수 있다.
+  // 첫 시설의 '다른 날'을 기준으로 삼으면 그 날이 다른 시설의 수집 날짜와 겹쳐 거짓 실패한다(2026-12-19·21).
+  // 시설별로 그 시설의 pm25.time 날짜와 방문일을 직접 비교한다.
+  const pmOn = (siteId, date) => {
+    const et = ctx.envToday.sites[siteId];
+    if (!et || !(et.days || []).some((d) => d.date === date)) return null; // 예보 없는 날은 PM2.5도 쓰지 않음
+    const p = et.pm25;
+    return p && String(p.time || '').slice(0, 10) === date ? p.pm25_median : null;
+  };
+  const dates = [...new Set(Object.values(ctx.envToday.sites).flatMap((et) => (et.days || []).map((d) => d.date)))].sort();
+  assert.ok(dates.length > 0, '예보 날짜가 있는 시설이 없음');
+  let checked = 0;
+  dates.forEach((date) => {
+    const r = E.recommend({ ...base, month: undefined, date, maxHours: 99, topN: 99 }, ctx);
+    r.recommendations.forEach((e) => {
+      if (!e.env) return;
+      assert.equal(e.env.pm25, pmOn(e.site.id, date), `${e.site.name} @ ${date}`);
+      checked++;
+    });
+  });
+  assert.ok(checked > 0, 'PM2.5 날짜 검사 대상 없음');
+});
+t('E3-03: PM2.5 수집 날짜가 시설마다 달라도 그 시설의 수집 날짜에만 씀(고정 시나리오)', () => {
+  // 부분 갱신·stale 승계 재현: 짝수 시설은 D2에 새로 수집, 홀수 시설은 D1 값을 stale로 물려받음.
+  // 첫 시설(짝수)의 수집 날짜는 D2이므로, D1 방문 시 홀수 시설의 D1 값은 쓰되 짝수 시설의 D2 값은 쓰면 안 된다.
+  const ids = Object.keys(ctx.envToday.sites);
+  assert.ok(ids.length >= 2, '고정 시나리오에 쓸 시설이 부족함');
+  const D1 = '2026-12-18', D2 = '2026-12-19';
+  const dayTpl = Object.values(ctx.envToday.sites).flatMap((et) => et.days || [])[0];
+  assert.ok(dayTpl, '고정 시나리오에 쓸 예보 표본이 없음');
+  const syn = {};
+  ids.forEach((id, i) => {
+    const et = ctx.envToday.sites[id];
+    const fresh = i % 2 === 0;
+    syn[id] = {
+      ...et,
+      days: [{ ...dayTpl, date: D1 }, { ...dayTpl, date: D2 }],
+      pm25: fresh ? { pm25_median: 11, n_station: 10, time: D2 + ' 07:00' }
+                  : { pm25_median: 23, n_station: 10, time: D1 + ' 15:00', stale: true }
+    };
+  });
+  const c = { ...ctx, envToday: { ...ctx.envToday, sites: syn } };
+  const seen = new Set();
+  [D1, D2].forEach((date) => {
+    const r = E.recommend({ ...base, month: undefined, date, maxHours: 99, topN: 99 }, c);
+    r.recommendations.forEach((e) => {
+      if (!e.env) return;
+      const et = syn[e.site.id];
+      const exp = et && String(et.pm25.time).slice(0, 10) === date ? et.pm25.pm25_median : null;
+      assert.equal(e.env.pm25, exp, `${e.site.name} @ ${date}`);
+      if (e.env.pm25 != null) seen.add(date + ':' + e.env.pm25);
+    });
+  });
+  assert.ok(seen.has(D1 + ':23'), 'D1에는 D1 수집 값이 쓰여야 함');
+  assert.ok(seen.has(D2 + ':11'), 'D2에는 D2 수집 값이 쓰여야 함');
+  assert.ok(!seen.has(D2 + ':23') && !seen.has(D1 + ':11'), '다른 날 수집 값이 섞여 쓰임');
 });
 t('E1-06: 디지털 프로그램은 링크가 있을 때만 표시, 기상 안내도 그때만 언급', () => {
   const off = E.recommend({ ...base, canVisit: false, envOverride: { temp: 15, humidity: 50, pm: 'good', rain: false, wind: 16 } }, ctx);

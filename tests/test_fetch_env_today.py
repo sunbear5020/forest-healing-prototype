@@ -255,6 +255,8 @@ class MainFallbackTests(unittest.TestCase):
             self.assertIsNone(rec['error'], '물려받은 값은 error=None이어야 프런트엔드가 실시간 프리셋에 쓴다')
             self.assertTrue('timed out' in rec['stale_reason'] or 'circuit open' in rec['stale_reason'], rec['stale_reason'])
             self.assertEqual(rec['pm25']['pm25_median'], PREV['sites'][sid]['pm25']['pm25_median'])
+            # 승계한 값은 원래 수집 시각(time)을 그대로 지켜야 엔진이 그 수집 날짜에만 쓴다(오늘 날짜로 덧칠하지 않음)
+            self.assertEqual(rec['pm25']['time'], PREV['sites'][sid]['pm25']['time'])
             self.assertTrue(rec['pm25'].get('stale'))
         # 3) 발표 시각은 물려받은 예보와 맞는 이전 값 유지
         self.assertEqual(snap['forecast_base'], PREV['forecast_base'])
@@ -325,6 +327,8 @@ class MainFallbackTests(unittest.TestCase):
         self.assertNotIn('stale', seoul)
         self.assertTrue(seoul['pm25'].get('stale'))
         self.assertEqual(seoul['pm25']['pm25_median'], 21.0)
+        self.assertEqual(seoul['pm25']['time'], PREV['sites']['T01']['pm25']['time'])
+        self.assertEqual(snap['sites']['T02']['pm25']['time'], '2026-12-18 01:00')
         self.assertEqual(snap['public_api']['status'], 'partial')
         self.assertIn('WARNING', out)
 
